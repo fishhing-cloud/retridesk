@@ -63,14 +63,15 @@ GRADE_PROMPT = (
     "Here is the retrieved document: \n\n {context} \n\n"
     "Here is the user question: {question} \n"
     "If the document contains keyword(s) or semantic meaning related to the user question, grade it as relevant. \n"
-    "Give a binary score 'yes' or 'no' score to indicate whether the document is relevant to the question."
+    "Give a binary score 'yes' or 'no' to indicate whether the document is relevant to the question. "
+    'Return only a JSON object, for example {{"binary_score": "yes"}}.'
 )
 
 
 class GradeDocuments(BaseModel):
     """Grade documents using a binary score for relevance check."""
 
-    binary_score: str = Field(
+    binary_score: Literal["yes", "no"] = Field(
         description="Relevance score: 'yes' if relevant, or 'no' if not relevant"
     )
 
@@ -107,6 +108,7 @@ def _format_docs(docs: List[dict]) -> str:
     return "\n\n---\n\n".join(chunks)
 
 
+# noinspection PyTypeChecker
 def retrieve_initial(state: RAGState) -> RAGState:
     query = state["question"]
     emit_rag_step("🔍", "正在检索知识库...", f"查询: {query[:50]}")
@@ -150,6 +152,7 @@ def retrieve_initial(state: RAGState) -> RAGState:
     }
 
 
+# noinspection PyTypeChecker
 def grade_documents_node(state: RAGState) -> RAGState:
     grader = _get_grader_model()
     emit_rag_step("📊", "正在评估文档相关性...")
@@ -165,7 +168,8 @@ def grade_documents_node(state: RAGState) -> RAGState:
     question = state["question"]
     context = state.get("context", "")
     prompt = GRADE_PROMPT.format(question=question, context=context)
-    response = grader.with_structured_output(GradeDocuments).invoke(
+    # JSON mode also works with providers that do not support native JSON Schema.
+    response = grader.with_structured_output(GradeDocuments, method="json_mode").invoke(
         [{"role": "user", "content": prompt}]
     )
     score = (response.binary_score or "").strip().lower()
@@ -184,6 +188,7 @@ def grade_documents_node(state: RAGState) -> RAGState:
     return {"route": route, "rag_trace": rag_trace}
 
 
+# noinspection PyTypeChecker
 def rewrite_question_node(state: RAGState) -> RAGState:
     question = state["question"]
     emit_rag_step("✏️", "正在重写查询...")
@@ -191,14 +196,15 @@ def rewrite_question_node(state: RAGState) -> RAGState:
     strategy = "step_back"
     if router:
         prompt = (
-            "请根据用户问题选择最合适的查询扩展策略，仅输出策略名。\n"
+            "请根据用户问题选择最合适的查询扩展策略。\n"
             "- step_back：包含具体名称、日期、代码等细节，需要先理解通用概念的问题。\n"
             "- hyde：模糊、概念性、需要解释或定义的问题。\n"
             "- complex：多步骤、需要分解或综合多种信息的复杂问题。\n"
+            '仅输出 JSON 对象，例如 {"strategy": "hyde"}，不要解释。\n'
             f"用户问题：{question}"
         )
         try:
-            decision = router.with_structured_output(RewriteStrategy).invoke(
+            decision = router.with_structured_output(RewriteStrategy, method="json_mode").invoke(
                 [{"role": "user", "content": prompt}]
             )
             strategy = decision.strategy
@@ -237,6 +243,7 @@ def rewrite_question_node(state: RAGState) -> RAGState:
     }
 
 
+# noinspection PyTypeChecker
 def retrieve_expanded(state: RAGState) -> RAGState:
     strategy = state.get("expansion_type") or "step_back"
     emit_rag_step("🔄", "使用扩展查询重新检索...", f"策略: {strategy}")
@@ -330,6 +337,7 @@ def build_rag_graph():
 rag_graph = build_rag_graph()
 
 
+# noinspection PyTypeChecker
 def run_rag_graph(question: str) -> dict:
     return rag_graph.invoke({
         "question": question,

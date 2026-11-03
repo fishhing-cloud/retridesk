@@ -14,6 +14,8 @@ Agent的项目记录，方便后续持续更新与展示。
 
 ```bash
 # 方式 A：推荐（uv）
+# 显式使用 uv 管理的 Python，避免自动选中 Conda 的基础解释器
+uv venv --managed-python --python 3.12
 uv sync
 
 # 运行服务
@@ -21,6 +23,20 @@ uv run python backend/app.py
 # 或
 uv run uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
 ```
+
+Windows 上如果已有环境在 `import torch` 时出现 `WinError 1114` / `c10.dll`
+初始化失败，先检查 `.venv/pyvenv.cfg` 的 `home` 是否指向 Anaconda。旧版 Conda
+附带的 VC 运行库可能与 PyTorch 不兼容。可以保留已安装的依赖，用 uv 管理的 Python
+重建环境入口，然后验证导入：
+
+```powershell
+uv venv --allow-existing --managed-python --python 3.12
+uv sync --locked
+uv run python -c "import torch; print(torch.__version__); print(torch.rand(2, 2))"
+```
+
+也可以通过 `--python` 指定已安装的 python.org 官方 Python 3.12 完整路径。
+这类问题不需要修改系统或 Anaconda 目录中的 DLL。
 
 ```bash
 # 方式 B：pip
@@ -67,6 +83,11 @@ AMAP_API_KEY=your_amap_api_key
 
 ```
 
+RAG 相关性评分和查询重写路由使用 JSON Output（`response_format.type=json_object`），
+并由 Pydantic 校验字段与枚举。对应模型需要支持 JSON Output。这里显式指定
+`method="json_mode"`，避免 LangChain 默认的 `json_schema` 请求被 DeepSeek 等接口拒绝；
+也不依赖思考模式下可能不支持的强制 `tool_choice`。
+
 ### 4) Docker 部署（Milvus 向量库）
 当前仓库的 `docker-compose.yml` 主要用于启动 Milvus 相关组件（`etcd` / `minio` / `standalone` / `attu`）：
 
@@ -79,6 +100,21 @@ docker compose ps
 
 # 查看日志（可选）
 docker compose logs -f standalone
+```
+
+如果 Docker Engine 安装在 WSL2 Ubuntu 中，在 Ubuntu 终端进入项目目录
+（Windows 的 E 盘对应 `/mnt/e`）后执行上述命令；当前用户没有 Docker socket
+权限时，在 `docker` 前加 `sudo`。Windows 上的 Python 后端仍可通过
+`127.0.0.1:19530` 连接已发布端口的 Milvus。
+
+MinIO 使用 Milvus 维护的 `milvusdb/minio:RELEASE.2024-05-28T17-19-04Z` 同版本镜像。
+原 `minio/minio` 仓库已不可匿名拉取；遇到旧配置的 `pull access denied` 时，应更新
+镜像地址，而不是为此执行 `docker login`。如果其他镜像出现 `TLS handshake timeout`，
+先检查 Docker daemon 的代理与网络，再顺序拉取，避免其他下载因一个失败而中断：
+
+```bash
+docker compose --parallel 1 pull
+docker compose up -d
 ```
 
 端口说明：

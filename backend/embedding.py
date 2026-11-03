@@ -161,7 +161,7 @@ class EmbeddingService:
     def _sparse_vector_for_text_unlocked(self, text: str) -> tuple[dict, bool]:
         tokens = self.tokenize(text)
         doc_len = len(tokens)
-        tf = Counter(tokens)
+        tf = Counter(tokens)  #相似于列表类型
         sparse_vector: dict[int, float] = {}
         vocab_changed = False
         n = max(self._total_docs, 0)
