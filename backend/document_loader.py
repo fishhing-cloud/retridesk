@@ -1,5 +1,6 @@
 """文档加载和分片服务"""
 import os
+from pathlib import Path
 from typing import Dict, List
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader, UnstructuredExcelLoader
@@ -7,6 +8,8 @@ from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader, Un
 
 class DocumentLoader:
     """文档加载和分片服务"""
+
+    SUPPORTED_EXTENSIONS = (".pdf", ".docx", ".doc", ".xlsx", ".xls", ".md", ".markdown")
 
     def __init__(self, chunk_size: int = 500, chunk_overlap: int = 50):
         # 保留原有参数以兼容外部调用；默认启用三层滑动窗口分块。
@@ -35,6 +38,20 @@ class DocumentLoader:
             add_start_index=True,
             separators=["\n\n", "\n", "。", "！", "？", "，", "、", " ", ""],
         )
+        self._markdown_splitters = tuple(
+            RecursiveCharacterTextSplitter(
+                chunk_size=size,
+                chunk_overlap=overlap,
+                separators=[r"\n(?= {0,3}#{1,6}[ \t])", "\n\n", "\n", "。", "！", "？", "，", "、", " ", ""],
+                is_separator_regex=True,
+                keep_separator="start",
+            )
+            for size, overlap in (
+                (level_1_size, level_1_overlap),
+                (level_2_size, level_2_overlap),
+                (level_3_size, level_3_overlap),
+            )
+        )
 
     @staticmethod
     def _build_chunk_id(filename: str, page_number: int, level: int, index: int) -> str:
@@ -53,7 +70,12 @@ class DocumentLoader:
         page_number = int(base_doc.get("page_number", 0))
         filename = base_doc["filename"]
 
-        level_1_docs = self._splitter_level_1.create_documents([text], [base_doc])
+        level_1, level_2, level_3 = (
+            self._markdown_splitters
+            if base_doc.get("file_type") == "Markdown"
+            else (self._splitter_level_1, self._splitter_level_2, self._splitter_level_3)
+        )
+        level_1_docs = level_1.create_documents([text], [base_doc])
         level_1_counter = 0
         level_2_counter = 0
         level_3_counter = 0
@@ -77,7 +99,7 @@ class DocumentLoader:
             page_global_chunk_idx += 1
             root_chunks.append(level_1_chunk)
 
-            level_2_docs = self._splitter_level_2.create_documents([level_1_text], [base_doc])
+            level_2_docs = level_2.create_documents([level_1_text], [base_doc])
             for level_2_doc in level_2_docs:
                 level_2_text = (level_2_doc.page_content or "").strip()
                 if not level_2_text:
@@ -97,7 +119,7 @@ class DocumentLoader:
                 page_global_chunk_idx += 1
                 root_chunks.append(level_2_chunk)
 
-                level_3_docs = self._splitter_level_3.create_documents([level_2_text], [base_doc])
+                level_3_docs = level_3.create_documents([level_2_text], [base_doc])
                 for level_3_doc in level_3_docs:
                     level_3_text = (level_3_doc.page_content or "").strip()
                     if not level_3_text:
@@ -126,6 +148,12 @@ class DocumentLoader:
         """
         file_lower = filename.lower()
 
+        if file_lower.endswith((".md", ".markdown")):
+            return self._split_page_to_three_levels(
+                Path(file_path).read_text(encoding="utf-8-sig").strip(),
+                {"filename": filename, "file_path": file_path, "file_type": "Markdown", "page_number": 1},
+                0,
+            )
         if file_lower.endswith(".pdf"):
             doc_type = "PDF"
             loader = PyPDFLoader(file_path)
@@ -170,7 +198,7 @@ class DocumentLoader:
 
         for filename in os.listdir(folder_path):
             file_lower = filename.lower()
-            if not (file_lower.endswith(".pdf") or file_lower.endswith((".docx", ".doc")) or file_lower.endswith((".xlsx", ".xls"))):
+            if not file_lower.endswith(self.SUPPORTED_EXTENSIONS):
                 continue
 
             file_path = os.path.join(folder_path, filename)

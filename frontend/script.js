@@ -17,7 +17,7 @@ createApp({
             // 文档管理相关
             documents: [],
             documentsLoading: false,
-            selectedFile: null,
+            selectedFiles: [],
             isUploading: false,
             uploadProgress: ''
         };
@@ -351,61 +351,51 @@ createApp({
         },
         
         handleFileSelect(event) {
-            const files = event.target.files;
-            if (files && files.length > 0) {
-                this.selectedFile = files[0];
-                this.uploadProgress = '';
-            }
+            this.selectedFiles = Array.from(event.target.files || []);
+            this.uploadProgress = '';
         },
-        
+
         async uploadDocument() {
-            if (!this.selectedFile) {
-                alert('请先选择文件');
+            if (this.isUploading || !this.selectedFiles.length) {
                 return;
             }
-            
+
             this.isUploading = true;
-            this.uploadProgress = '正在上传...';
-            
+            const files = this.selectedFiles;
+            const failed = [];
             try {
-                const formData = new FormData();
-                formData.append('file', this.selectedFile);
-                
-                const response = await fetch('/documents/upload', {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                if (!response.ok) {
-                    const error = await response.json();
-                    throw new Error(error.detail || 'Upload failed');
+                for (const [index, file] of files.entries()) {
+                    this.uploadProgress = `正在上传 ${index + 1}/${files.length}：${file.name}`;
+                    try {
+                        const formData = new FormData();
+                        formData.append('file', file);
+                        const response = await fetch('/documents/upload', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        if (!response.ok) {
+                            const error = await response.json().catch(() => ({}));
+                            throw new Error(error.detail || `HTTP ${response.status}`);
+                        }
+                    } catch (error) {
+                        failed.push({ file, message: error.message });
+                    }
                 }
-                
-                const data = await response.json();
-                this.uploadProgress = data.message;
-                
-                // 清空选择
-                this.selectedFile = null;
+
+                this.selectedFiles = failed.map(({ file }) => file);
                 if (this.$refs.fileInput) {
                     this.$refs.fileInput.value = '';
                 }
-                
-                // 刷新文档列表
+                const summary = `上传成功 ${files.length - failed.length}/${files.length}`;
+                this.uploadProgress = failed.length
+                    ? summary + '。失败文件：' + failed.map(({ file, message }) => `${file.name}（${message}）`).join('；')
+                    : summary;
                 await this.loadDocuments();
-                
-                // 3秒后清除提示
-                setTimeout(() => {
-                    this.uploadProgress = '';
-                }, 3000);
-                
-            } catch (error) {
-                console.error('Error uploading document:', error);
-                this.uploadProgress = '上传失败：' + error.message;
             } finally {
                 this.isUploading = false;
             }
         },
-        
+
         async deleteDocument(filename) {
             if (!confirm(`确定要删除文档 "${filename}" 吗？这将同时删除 Milvus 中的所有相关向量。`)) {
                 return;

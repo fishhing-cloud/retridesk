@@ -50,7 +50,7 @@
             <div v-if="activeNav === 'settings'" class="settings-panel">
                 <div class="settings-header">
                     <h2><i class="fas fa-cog"></i> 文档管理</h2>
-                    <p>上传文档进行向量化处理，支持 PDF 和 Word 、Excel 格式</p>
+                    <p>上传文档进行向量化处理，支持 PDF、Word、Excel 和 Markdown 格式</p>
                 </div>
 
                 <div class="upload-section">
@@ -60,14 +60,15 @@
                             type="file" 
                             ref="fileInput" 
                             @change="handleFileSelect"
-                            accept=".pdf,.doc,.docx,.xls,.xlsx"
+                            multiple
+                            accept=".pdf,.doc,.docx,.xls,.xlsx,.md,.markdown"
                             style="display: none"
                         />
-                        <button @click="$refs.fileInput.click()" class="upload-btn">
+                        <button @click="$refs.fileInput.click()" class="upload-btn" :disabled="isUploading">
                             <i class="fas fa-cloud-upload-alt"></i> 选择文件
                         </button>
-                        <div v-if="selectedFile" class="selected-file">
-                            <i class="fas fa-file"></i> {{ selectedFile.name }}
+                        <div v-if="selectedFiles.length" class="selected-file">
+                            <i class="fas fa-file"></i> 已选 {{ selectedFiles.length }} 个文件
                             <button @click="uploadDocument" class="btn-primary" :disabled="isUploading">
                                 <i class="fas fa-upload"></i> {{ isUploading ? '上传中...' : '开始上传' }}
                             </button>
