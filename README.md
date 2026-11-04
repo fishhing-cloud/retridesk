@@ -149,7 +149,7 @@ uv run uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
 - **流式输出（Streaming）**：后端基于 `agent.astream(stream_mode="messages")` 逐 token 推送，前端 SSE + ReadableStream 实现打字机效果。
 - **实时 RAG 过程可视化**：检索过程在模型"思考中"阶段就开始展示，通过 `asyncio.Queue` + 后台任务架构实现工具执行期间的实时推送。
 - **回答终止功能**：前端 `AbortController` + 后端 `StreamingResponse` 支持用户随时中断正在生成的回答。
-- **会话摘要记忆**：自动摘要旧消息并注入系统提示，维持上下文且控制 token。
+- **会话上下文**：关键事实＋旧对话摘要＋最近5轮问答，原始历史完整保留，详见 [会话上下文](docs/CONVERSATION_CONTEXT.md)。
 - **文档处理链路**：上传 → 切分 → 稠密/稀疏向量同步生成 → Milvus 入库，支持重复上传自动清理旧 chunk。
 - **BM25 统计持久化**：`词表 + 文档频次 df + 文档数 N` 落盘到 `data/bm25_state.json`，入库时增量增加、删除/覆盖上传前按文件名从 Milvus 拉取 chunk 文本后增量扣减，与向量库同步；`embedding_service` 在 API 与检索模块间单例共享。
 - **三级分块 + Auto-merging**：L1/L2/L3 三层滑窗切分；检索时优先召回 L3，满足阈值后自动合并到父块（L3->L2->L1）。
@@ -232,11 +232,9 @@ uv run uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
 ### 1) 项目全链路（端到端）
 1. 用户在前端输入问题，调用 `POST /chat/stream`（流式）。
 2. FastAPI `api.py` 返回 `StreamingResponse(media_type="text/event-stream")`。
-3. LangChain Agent 根据问题类型决定是否调用工具：
-  - 天气问题 → `get_current_weather`
-  - 知识问答 → `search_knowledge_base`
-4. 若命中知识库工具，进入 `rag_pipeline.py` 执行检索工作流，各阶段通过 `emit_rag_step()` 实时推送到前端。
-5. 检索结果与 RAG Trace 一起返回，Agent 流式生成最终回答（逐 token 推送）。
+3. `agent.py` 对请求进行路由：SINGLE/MULTI 查询政策，TOOL 查询订单、商品或天气，其余分支处理闲聊、澄清和拒绝。
+4. SINGLE/MULTI 直接进入 `rag_pipeline.py`，各阶段通过 `emit_rag_step()` 推送检索进度。TOOL 创建请求绑定的 Agent，调用 `tools.py` 注册的业务工具。
+5. 政策分支根据检索证据逐 token 生成回答；TOOL 分支完成工具调用后发送最终回答，并返回实际工具调用 Trace。
 6. 前端 ReadableStream 逐块解析 SSE，打字机效果实时渲染。
 7. 同时消息落盘到 `customer_service_history.json`，支持历史会话回放。
 
@@ -315,7 +313,7 @@ uv run uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
 这是一个解决 **"同步工具阻塞异步事件循环"** 问题的关键架构设计，常用于 Python 异步 Web 服务与 CPU 密集型/IO 密集型任务的混合场景。
 
 **痛点**：
-FastAPI 运行在单线程的 asyncio Event Loop 上。为了不阻塞主线程，LangChain 通常将同步工具（如 `search_knowledge_base`）放到 `ThreadPoolExecutor` 中运行。但在子线程中，无法直接访问主线程的 `asyncio.Queue`，且 `asyncio.get_event_loop()` 通常会失败。
+流式入口通过 `asyncio.to_thread(prepare_answer, messages)` 将同步路由和 RAG 工作移至线程，避免阻塞 asyncio Event Loop。但在子线程中，无法直接操作主线程的 `asyncio.Queue`，且 `asyncio.get_event_loop()` 通常会失败。
 
 **解决方案**：
 我们采用了 **"Global Loop Capture + Threadsafe Callback"** 模式：
@@ -323,7 +321,7 @@ FastAPI 运行在单线程的 asyncio Event Loop 上。为了不阻塞主线程�
 1.  **Loop 捕获 (Main Thread)**:
     在 Agent 开始生成前，主线程调用 `set_rag_step_queue()`。此时我们捕获当前的运行循环：`_RAG_STEP_LOOP = asyncio.get_running_loop()` 并保存为全局变量。
 2.  **跨线程发射 (Worker Thread)**:
-    当 RAG 工具在子线程运行时，调用 `emit_rag_step()`。
+    当 RAG 流程在子线程运行时，调用 `emit_rag_step()`。
     函数内部使用 `_RAG_STEP_LOOP.call_soon_threadsafe(queue.put_nowait, step_data)`。
 3.  **原理**:
     `call_soon_threadsafe` 是 asyncio 唯一允许从其他线程向 Loop 注入回调的方法。它相当于向主 Loop 的"待办事项箱"投递了一个任务（即 `queue.put_nowait`），主 Loop 会在下一次 tick 立即执行它，从而实现数据的平滑流转。
@@ -479,7 +477,7 @@ StreamingResponse(
 - `rag_trace` 新增 `leaf_retrieve_level` 与 `auto_merge_*` 字段，且历史会话读取同样保留这些字段。
 
 ### 2026-02-19 RAG 实时思考链路修复
-- **问题**：Agent 在执行同步工具（如 `search_knowledge_base`）时，由于运行在线程池中，无法正确获取主线程的 asyncio 事件循环，导致 `emit_rag_step` 事件丢失，前端"思考中"气泡一直静止。
+- **问题**：同步 RAG 流程运行在线程池中时，无法正确获取主线程的 asyncio 事件循环，可能导致 `emit_rag_step` 事件丢失，前端"思考中"气泡一直静止。
 - **修复**：
   1. **Backend (`tools.py`)**：在 `set_rag_step_queue` 中显式捕获主线程的 `loop`。
   2. **Backend (`tools.py`)**：更新 `emit_rag_step` 使用捕获的 `_RAG_STEP_LOOP.call_soon_threadsafe` 跨线程调度事件。

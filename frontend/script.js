@@ -9,7 +9,8 @@ createApp({
             activeNav: 'newChat',
             API_URL: '/chat',
             abortController: null,
-            userId: 'user_' + Math.random().toString(36).substring(2, 11),
+            // 当前单用户版本直接使用已导入订单的用户。
+            userId: 'u_demo',
             sessionId: 'session_' + Date.now(),
             sessions: [],
             showHistorySidebar: false,
@@ -24,13 +25,6 @@ createApp({
     },
     mounted() {
         this.configureMarked();
-        // 尝试从 localStorage 恢复用户ID
-        const savedUserId = localStorage.getItem('userId');
-        if (savedUserId) {
-            this.userId = savedUserId;
-        } else {
-            localStorage.setItem('userId', this.userId);
-        }
     },
     methods: {
         configureMarked() {

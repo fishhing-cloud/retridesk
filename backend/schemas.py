@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List
 
 
@@ -17,9 +17,17 @@ class RetrievedChunk(BaseModel):
     rerank_score: Optional[float] = None
 
 
+class ToolCallTrace(BaseModel):
+    name: str
+    arguments: dict = Field(default_factory=dict)
+    success: bool
+    error: Optional[str] = None
+
+
 class RagTrace(BaseModel):
     tool_used: bool
     tool_name: str
+    tool_calls: List[ToolCallTrace] = Field(default_factory=list)
     query: Optional[str] = None
     expanded_query: Optional[str] = None
     step_back_question: Optional[str] = None
