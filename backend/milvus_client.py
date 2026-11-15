@@ -7,6 +7,7 @@ load_dotenv()
 
 # Milvus 单次 query 的 limit 上限（超出会报 invalid max query result window）
 QUERY_MAX_LIMIT = 16384
+SPARSE_SEARCH_PARAMS = {"metric_type": "IP", "params": {"drop_ratio_search": 0.2}}
 
 
 class MilvusManager:
@@ -182,7 +183,7 @@ class MilvusManager:
         sparse_search = AnnSearchRequest(
             data=[sparse_embedding],
             anns_field="sparse_embedding",
-            param={"metric_type": "IP", "params": {"drop_ratio_search": 0.2}},
+            param=SPARSE_SEARCH_PARAMS,
             limit=top_k * 2,
             expr=filter_expr,
         )
@@ -222,11 +223,23 @@ class MilvusManager:
         """
         仅使用密集向量检索（降级模式，用于稀疏向量不可用时）
         """
+        return self._search_vector(
+            dense_embedding, "dense_embedding", {"metric_type": "IP", "params": {"ef": 64}},
+            top_k, filter_expr,
+        )
+
+    def sparse_retrieve(self, sparse_embedding: dict, top_k: int = 5, filter_expr: str = "") -> list[dict]:
+        """仅搜索已有的 BM25 稀疏向量字段。"""
+        if not sparse_embedding:
+            return []
+        return self._search_vector(sparse_embedding, "sparse_embedding", SPARSE_SEARCH_PARAMS, top_k, filter_expr)
+
+    def _search_vector(self, embedding, field, params, top_k, filter_expr):
         results = self.client.search(
             collection_name=self.collection_name,
-            data=[dense_embedding],
-            anns_field="dense_embedding",
-            search_params={"metric_type": "IP", "params": {"ef": 64}},
+            data=[embedding],
+            anns_field=field,
+            search_params=params,
             limit=top_k,
             output_fields=[
                 "text",

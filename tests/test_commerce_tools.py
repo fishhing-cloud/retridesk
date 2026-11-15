@@ -18,6 +18,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
 sys.path.insert(0, str(BACKEND))
+import intent_router
 from tools import build_commerce_tools, create_request_agent, checked_tool_answer
 from order_store import OrderStore
 from seed_orders import seed_demo_orders
@@ -192,7 +193,9 @@ class ChatIntegrationTests(unittest.TestCase):
         mock_model.with_structured_output.return_value.invoke.return_value = self.chat.RequestRoute(
             strategy="TOOL", query="查ORD10001",
         )
-        with patch.object(self.chat, "model", mock_model):
+        with patch.object(self.chat, "model", mock_model), patch.object(
+            intent_router, "semantic_examples", return_value=[],
+        ):
             _, reply, trace = self.chat.prepare_answer([HumanMessage(content="查ORD10001")])
         self.assertIsNone(reply)
         self.assertEqual(trace["strategy"], "TOOL")

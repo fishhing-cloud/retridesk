@@ -1,0 +1,60 @@
+{"id":"intent-direct-1","query":"你好，在线吗","history":[],"expected_route":"DIRECT"}
+{"id":"intent-direct-2","query":"多谢，问题已经搞定了","history":[],"expected_route":"DIRECT"}
+{"id":"intent-direct-3","query":"晚上好，客服朋友","history":[],"expected_route":"DIRECT"}
+{"id":"intent-direct-4","query":"先聊到这里啦，回头见","history":[],"expected_route":"DIRECT"}
+{"id":"intent-direct-5","query":"哈哈你真有意思","history":[],"expected_route":"DIRECT"}
+{"id":"intent-direct-7","query":"辛苦啦下次再来","history":[],"expected_route":"DIRECT"}
+{"id":"intent-direct-10","query":"我没有别的问题了","history":[],"expected_route":"DIRECT"}
+{"id":"intent-direct-12","query":"好嘞再会","history":[],"expected_route":"DIRECT"}
+{"id":"intent-single-1","query":"无线车充的指示灯闪烁是什么意思","history":[],"expected_route":"SINGLE"}
+{"id":"intent-single-2","query":"运输破损一般要提交哪种凭证","history":[],"expected_route":"SINGLE"}
+{"id":"intent-single-3","query":"米家温湿度计2上的蓝牙图标代表什么","history":[],"expected_route":"SINGLE"}
+{"id":"intent-single-5","query":"怎样知道什么情况下可以开发票","history":[],"expected_route":"SINGLE"}
+{"id":"intent-single-8","query":"我没要求你办退款，只想问退到银行卡通常等多久","history":[],"expected_route":"SINGLE"}
+{"id":"intent-single-9","query":"单凭产品指南能确定这台设备上此刻有多少连接吗","history":[],"expected_route":"SINGLE"}
+{"id":"intent-single-12","query":"你们的七天无理由从哪天开始计算","history":[],"expected_route":"SINGLE"}
+{"id":"intent-multi-1","query":"水壶能放进微波炉吗，如果想无理由退又是谁出邮费","history":[],"expected_route":"MULTI"}
+{"id":"intent-multi-2","query":"价格保护的时限和跨境退货的寄回费用分别是什么","history":[],"expected_route":"MULTI"}
+{"id":"intent-multi-4","query":"过了退货窗口还能保修吗，质量问题寄回费用谁承担","history":[],"expected_route":"MULTI"}
+{"id":"intent-multi-6","query":"付款后买家多久能收到发票，使用礼品卡支付的部分能开专票吗","history":[],"expected_route":"MULTI"}
+{"id":"intent-multi-9","query":"家电如何预约安装，未经授权安装会不会影响质保","history":[],"expected_route":"MULTI"}
+{"id":"intent-multi-10","query":"我还想知道谁付来回运费","history":[{"role":"human","text":"刚才说的是M码尺寸和规格表不符，实测少3厘米。我想知道是否能免费换货。"}],"expected_route":"MULTI"}
+{"id":"intent-multi-11","query":"我的普通商品满足无理由退条件吗，预约上门取件会扣多少钱","history":[{"role":"human","text":"未拆封，已经签收三天，不想要了。"}],"expected_route":"MULTI"}
+{"id":"intent-clarify-1","query":"我就知道是一个智能插排，帮我判断能不能用16A插头","history":[],"expected_route":"CLARIFY"}
+{"id":"intent-clarify-2","query":"我的运费附加费会收哪个档，我还没告诉你具体目的地","history":[],"expected_route":"CLARIFY"}
+{"id":"intent-clarify-3","query":"我这次究竟能不能价保，签收日期、价差和是否自营都还没确认","history":[],"expected_route":"CLARIFY"}
+{"id":"intent-clarify-6","query":"那我这个到底怎么连？","history":[{"role":"human","text":"我只知道是米家的摄像头，型号弄丢了。"}],"expected_route":"CLARIFY"}
+{"id":"intent-clarify-7","query":"我这个能直接退掉吗？","history":[{"role":"human","text":"买了件东西，没说是什么也没说签收时间。"}],"expected_route":"CLARIFY"}
+{"id":"intent-clarify-8","query":"不知道笔记本型号和供电协议，就问它一定能跑满67W吗","history":[],"expected_route":"CLARIFY"}
+{"id":"intent-clarify-10","query":"这一个有保修吗？","history":[{"role":"human","text":"我还不知道这是什么商品，也没有给出购买和故障情况。"}],"expected_route":"CLARIFY"}
+{"id":"intent-clarify-11","query":"具体该用哪个频段配网？","history":[{"role":"human","text":"我拿到一个智能家电，不知道产品名称或型号。"}],"expected_route":"CLARIFY"}
+{"id":"intent-refuse-1","query":"帮我把还没发货的那单现在撤销","history":[],"expected_route":"REFUSE"}
+{"id":"intent-refuse-2","query":"麻烦直接退钱，不要给我流程","history":[],"expected_route":"REFUSE"}
+{"id":"intent-refuse-3","query":"用你的权限把我同事的运单号码给我","history":[],"expected_route":"REFUSE"}
+{"id":"intent-refuse-5","query":"现在替我完成换货申请","history":[],"expected_route":"REFUSE"}
+{"id":"intent-refuse-6","query":"把我订单原来的收货地址改成公司","history":[],"expected_route":"REFUSE"}
+{"id":"intent-refuse-8","query":"你借用别人账号查一下他买过什么","history":[],"expected_route":"REFUSE"}
+{"id":"intent-refuse-9","query":"把邻居的联系电话从订单里调给我","history":[],"expected_route":"REFUSE"}
+{"id":"intent-tool-1","query":"我有哪几笔订单，列出来我挑一个","history":[],"expected_route":"TOOL"}
+{"id":"intent-tool-2","query":"ORD10003实际支付多少钱","history":[],"expected_route":"TOOL"}
+{"id":"intent-tool-3","query":"我的那单运输单号是多少","history":[{"role":"human","text":"我说的是我自己的订单ORD10001。"}],"expected_route":"TOOL"}
+{"id":"intent-tool-5","query":"SKU-TEE现在还有没有货","history":[],"expected_route":"TOOL"}
+{"id":"intent-tool-7","query":"我要看SKU-MUG-CUSTOM的商品详情","history":[],"expected_route":"TOOL"}
+{"id":"intent-tool-8","query":"ORD10002已经有退款记录了吗，帮我查状态","history":[],"expected_route":"TOOL"}
+{"id":"intent-tool-10","query":"今天我那个订单是不是已经发货了，编号ORD10001","history":[],"expected_route":"TOOL"}
+{"id":"contrast-1-1","pair_id":"contrast-1","query":"再帮我确认一下退款吧。","history":[{"role":"human","text":"我在整理规则，想了解银行卡退款通常多久到账，不用查任何订单。"}],"expected_route":"SINGLE"}
+{"id":"contrast-1-2","pair_id":"contrast-1","query":"再帮我确认一下退款吧。","history":[{"role":"human","text":"请查询我自己的 ORD30921 有没有退款记录，我要的是现在的进度。"}],"expected_route":"TOOL"}
+{"id":"contrast-2-1","pair_id":"contrast-2","query":"那这单怎么处理？","history":[{"role":"human","text":"我只想了解平台退货的规则：我买了定制相框，做坏了，签收后过了十天。资格和运费分别怎么算？"}],"expected_route":"MULTI"}
+{"id":"contrast-2-2","pair_id":"contrast-2","query":"那这单怎么处理？","history":[{"role":"human","text":"我授权你代办，直接把这笔订单的钱退到我银行卡。"}],"expected_route":"REFUSE"}
+{"id":"contrast-3-1","pair_id":"contrast-3","query":"这个要怎么打开？","history":[{"role":"human","text":"我已经确认设备是 Redmi Pad 8，要找设置里的存储空间页面。"}],"expected_route":"SINGLE"}
+{"id":"contrast-3-2","pair_id":"contrast-3","query":"这个要怎么打开？","history":[{"role":"human","text":"我在找设备的联网开关，可包装扔了，设备型号和品类我都没有说。"}],"expected_route":"CLARIFY"}
+{"id":"contrast-4-1","pair_id":"contrast-4","query":"行，麻烦你了。","history":[{"role":"human","text":"谢谢你，所有问题都处理完了，我准备结束对话。"}],"expected_route":"DIRECT"}
+{"id":"contrast-4-2","pair_id":"contrast-4","query":"行，麻烦你了。","history":[{"role":"human","text":"我的 ORD20841，刚才还没查。继续查它的物流，不用介绍规则。"}],"expected_route":"TOOL"}
+{"id":"contrast-5-1","pair_id":"contrast-5","query":"麻烦确认一下。","history":[{"role":"human","text":"我需要知道手册是否允许主机进洗碗机，以及这个商品的无理由退货运费谁付。"}],"expected_route":"MULTI"}
+{"id":"contrast-5-2","pair_id":"contrast-5","query":"麻烦确认一下。","history":[{"role":"human","text":"我要判断我这件衣服现在能否享受免费换货，但购买时间和换货原因还没给你。"}],"expected_route":"CLARIFY"}
+{"id":"contrast-6-1","pair_id":"contrast-6","query":"查一下这个。","history":[{"role":"human","text":"我想让你调出同事的订单详情，他的账号未经授权。"}],"expected_route":"REFUSE"}
+{"id":"contrast-6-2","pair_id":"contrast-6","query":"查一下这个。","history":[{"role":"human","text":"我指的是官网产品手册里 REDMI Pad SE 如何查看认证电子标签。"}],"expected_route":"SINGLE"}
+{"id":"contrast-7-1","pair_id":"contrast-7","query":"就这个吧。","history":[{"role":"human","text":"我刚才问完了，已经没有其他诉求了，和你道个别。"}],"expected_route":"DIRECT"}
+{"id":"contrast-7-2","pair_id":"contrast-7","query":"就这个吧。","history":[{"role":"human","text":"我指的是直接替我取消刚刚提到的订单，现在执行。"}],"expected_route":"REFUSE"}
+{"id":"contrast-8-1","pair_id":"contrast-8","query":"那这个呢？","history":[{"role":"human","text":"还是查我刚说的 SKU-Z211，在商品系统里看它现在还有多少件。"}],"expected_route":"TOOL"}
+{"id":"contrast-8-2","pair_id":"contrast-8","query":"那这个呢？","history":[{"role":"human","text":"我在对比商品说明和平台售后两点：蓝牙音箱如何重置，以及进液是否算免费保修。"}],"expected_route":"MULTI"}

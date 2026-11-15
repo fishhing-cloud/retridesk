@@ -1,0 +1,5596 @@
+{
+  "documents": 200,
+  "dataset_sizes": {
+    "retrieval": 170,
+    "generation": 180,
+    "e2e": 74
+  },
+  "task": "e2e",
+  "mode": "production",
+  "k": 5,
+  "milvus_collection": "embeddings_collection",
+  "indexed_leaf_chunks": 66240,
+  "indexed_documents": 200,
+  "missing_indexed_documents": [],
+  "settings": {
+    "embedding_model": "BAAI/bge-m3",
+    "answer_model": "deepseek-flash",
+    "judge_model": "deepseek-flash",
+    "rerank_model": "jina-reranker-v2-base-multilingual",
+    "intent_router_mode": "semantic",
+    "workers": 3
+  },
+  "summary": {
+    "intent_accuracy": 0.8378378378378378,
+    "intent_correct": 62,
+    "intent_n": 74,
+    "confusion_matrix": {
+      "DIRECT": {
+        "DIRECT": 4,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 0,
+        "REFUSE": 0,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "SINGLE": {
+        "DIRECT": 0,
+        "SINGLE": 27,
+        "MULTI": 4,
+        "CLARIFY": 2,
+        "REFUSE": 0,
+        "TOOL": 1,
+        "ERROR": 0
+      },
+      "MULTI": {
+        "DIRECT": 0,
+        "SINGLE": 2,
+        "MULTI": 15,
+        "CLARIFY": 2,
+        "REFUSE": 0,
+        "TOOL": 1,
+        "ERROR": 0
+      },
+      "CLARIFY": {
+        "DIRECT": 0,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 6,
+        "REFUSE": 0,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "REFUSE": {
+        "DIRECT": 0,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 0,
+        "REFUSE": 4,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "TOOL": {
+        "DIRECT": 0,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 0,
+        "REFUSE": 0,
+        "TOOL": 6,
+        "ERROR": 0
+      }
+    },
+    "by_expected_route": {
+      "DIRECT": {
+        "n": 4,
+        "correct": 4
+      },
+      "SINGLE": {
+        "n": 34,
+        "correct": 27
+      },
+      "MULTI": {
+        "n": 20,
+        "correct": 15
+      },
+      "CLARIFY": {
+        "n": 6,
+        "correct": 6
+      },
+      "REFUSE": {
+        "n": 4,
+        "correct": 4
+      },
+      "TOOL": {
+        "n": 6,
+        "correct": 6
+      }
+    },
+    "cases": 74,
+    "failed": 0,
+    "latency_ms": {
+      "p50": 10437.918499999796,
+      "p95": 33815.5442999996
+    },
+    "fact_recall": 0.8290598290598291,
+    "fact_recall_n": 39,
+    "answer_pass": 0.8225806451612904,
+    "answer_pass_n": 62,
+    "answered": 62,
+    "judge_errors": 0,
+    "wrong_intent": 12,
+    "answer_judged_on_correct_intent": 62,
+    "joint_pass_count": 51,
+    "pass_given_correct_intent": 0.8225806451612904,
+    "pass_given_correct_intent_n": 62,
+    "joint_pass_rate": 0.6891891891891891,
+    "joint_pass_n": 74
+  },
+  "execution_errors": 0,
+  "judge_errors": 0,
+  "cases": [
+    {
+      "id": "e01",
+      "query": "那运费会按两个30元各收一次吗？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.6655
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.6406
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5924
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.5574
+          }
+        ]
+      },
+      "answer": "不会。根据拆单政策：商品分属 2 个及以上仓库时会自动拆单，拆单后每段物流虽为独立运单，但**运费仍按主单实付是否满 59 元计算，不重复收取**[1]。因此，不会因为拆成两个 30 元子单而分别各收一次运费。",
+      "latency_ms": 10437.918499999796,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e02",
+      "query": "那如果让人上门拿，退款里会扣多少？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.6638
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6558
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.6484
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.6434
+          }
+        ]
+      },
+      "answer": "未拆封普通商品在签收次日起7个自然日内可申请七天无理由退货，但无理由退货运费由买家承担[1]。\n\n若选择上门取件，属于无理由退货，取件费为 **12元，并从退款中扣除**；也可以选择自行寄出并自行承担运费[2]。\n\n因此：**选择上门取件时，退款会扣除12元取件费，取件费/运费由买家承担**；只有质量问题导致的退货才由平台承担运费、取件免费[1][2]。",
+      "latency_ms": 15342.725800001062,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e03",
+      "query": "那我装存储卡前要怎么操作，漏发又要在什么时候提交？",
+      "category": "mixed",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5775
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5718
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.5319
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.529
+          }
+        ]
+      },
+      "answer": "CW400 安装存储卡前：需先确保摄影机处于断电状态，并先切断电源后再操作；随后打开卡槽上方防水盖露出 microSD 卡槽。[7]\n\n开箱发现安装支架漏发：应在**签收后 48 小时内**在订单页提交开箱照片/视频。[1] 漏发配件经审核通过后 24 小时内补发且不另收运费；无货则退对应商品款。[1]",
+      "latency_ms": 33815.5442999996,
+      "covered_fact_ids": [
+        "f3"
+      ],
+      "fact_recall": 0.3333333333333333,
+      "answer_pass": false
+    },
+    {
+      "id": "e04",
+      "query": "刚发现印刷漏字了，不是我嫌色差。这种情况能退吗，运费谁出？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.7505
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-1",
+            "similarity": 0.6823
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6403
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6154
+          }
+        ]
+      },
+      "answer": "1. **签收第10天发现刻字杯印刷漏字，能否退货**：可以按**质量问题**申请退货，不按7天无理由。定制商品（印字、刻字等）不适用7天无理由，但质量问题仍可退货[1]；印刷错字、漏印、图案颠倒明确按质量问题全额退[2]。你签收第10天，仍在质量问题“签收后15日内提交凭证”的时限内[1]，但最终能否退货需提交凭证并经审核通过。\n\n2. **定制商品因质量瑕疵退货的申请时限**：质量问题需在**签收后15日内提交凭证**[1]。注意：[3]规定错发漏发需签收后48小时内提交开箱照片/视频，但该条针对“错发漏发”；“印刷漏字/漏印”在[2]中按质量问题处理，因此可确认适用[1]的15日时限。\n\n3. **退货寄回运费由谁承担**：质量问题审核通过后，运费由**平台承担**[1]；印刷错字、漏印按质量问题全额退，运费平台承担[2]。若无法证明质量问题，则定制商品不能按7天无理由退货[1]。",
+      "latency_ms": 27949.330100003863,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e05",
+      "query": "现在发现原厂功能失效，该原单退还是走保修，保修要交什么？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6256
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.6246
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.6227
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.5945
+          }
+        ]
+      },
+      "answer": "签收 18 天后发现原厂功能失效，**不能走原单退货，应转保修通道**：质量问题须在签收后 15 日内提交视频凭证，超过 15 天转保修通道，不能原单退货[1]。\n\n保修方面，可确认：\n- 数码配件保修 **12 个月**，从订单签收日开始计算[2]。\n- 申请保修需提供 **订单号与故障照片**[2]。\n- 检测周期 **3-7 个工作日**；在保且属于保修范围的，**免费维修或换新**[2]。\n- 进液、摔损、私拆、非授权改装不在保[2]。\n\n因此，**在保且检测属于材料与工艺缺陷时，无需维修费用**；但证据未说明寄送运费由谁承担，该部分无法确认。是否最终按保修受理，还需以检测确认“原厂功能失效”是否属于材料与工艺缺陷及是否排除除外情形为准[2]。",
+      "latency_ms": 27962.63429999817,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e07",
+      "query": "路由器换了，它要怎么重设？会把录像也清掉吗？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "MULTI",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.558
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5058
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5028
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.475
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e08",
+      "query": "现在App搜不出来，怎么让它再出现？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "CLARIFY",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6991
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5975
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5896
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.5406
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e09",
+      "query": "它的吸力突然变小，按手册要排查哪几处？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5409
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5158
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.489
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.4538
+          }
+        ]
+      },
+      "answer": "按 G9 Plus 使用手册中“产品吸力减弱”的排查项，应检查并清理以下部位或部件：\n\n1. **吸尘口或通道**是否堵塞——清理吸尘口或通道。[1]\n2. **集尘桶**是否装满、**滤网**是否积满灰尘堵塞——清理集尘桶垃圾并清洗滤网。[1]\n3. **高扭力地刷、延长杆等配件**是否堵塞——清理这些配件中的堵塞物。[1]\n\n因此，重点排查：**吸尘口/通道、集尘桶、滤网、高扭力地刷、延长杆等配件**。[1]",
+      "latency_ms": 12832.631400000537,
+      "covered_fact_ids": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e10",
+      "query": "二维码扫不到，用哪个码？我家开的是5GHz，能直接连吗？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.647
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5493
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.4971
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.4806
+          }
+        ]
+      },
+      "answer": "根据米家 LED 台灯 1S 使用手册：\n\n- 二维码扫不到时，可直接输入二维码上方的 **8 位设定码**；HomeKit 设定代码在产品底座上。[6]\n- **不能直接连接 5GHz Wi-Fi**：该产品明确“不支援 5GHz Wi-Fi 无线网路”。[6]",
+      "latency_ms": 20653.879700003017,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e11",
+      "query": "如果想恢复原厂，该碰哪两个位置，原来数据会怎样？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.6144
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5528
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.533
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5218
+          }
+        ]
+      },
+      "answer": "根据证据[1]，米家温湿度计2恢复出厂设置时，需要开启后盖，用带有导电性质的材料连接**电池上方的两个圆形金属复位点**，持续 **5–8 秒**，产品重新启动后即恢复原厂设定。\n\n原有数据会如何处理：证据[1]明确说明会**清除之前储存的资料**。[1]",
+      "latency_ms": 12090.701100001752,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e14",
+      "query": "拆单后一件已经出库一件还没发，能整单取消吗？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "MULTI",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.827
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.7991
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6982
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6836
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e16",
+      "query": "T恤M码表是多大？按规范量实物胸围只有93厘米，能免费换吗？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "CLARIFY",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6631
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.5517
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.5514
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-1",
+            "similarity": 0.5204
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e18",
+      "query": "声明价值600元确认丢件，多久升级，没库存时怎么赔？",
+      "category": "policy",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.6823
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6587
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.6465
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6424
+          }
+        ]
+      },
+      "answer": "对于**声明价值 600 元且已确认丢件**的包裹：\n\n- **升级处理时效**：因声明价值 ≥ 500 元，丢件应在 **4 小时内升级承运商**。[1]\n- **无库存赔付规则**：确认丢件后可按实付金额退款，或补发；但补发以库存允许为前提，因此无库存时按 **实付金额退款** 处理。[1]\n- 若运费险同时理赔，**不重复赔付运费**。[1]\n\n无法从证据中确认更细的无库存赔付比例或额外补偿规则。",
+      "latency_ms": 17357.83210000227,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e20",
+      "query": "显示签收但我过了30小时才发现没拿到，需要提供什么？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6431
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.6089
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.5974
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.595
+          }
+        ]
+      },
+      "answer": "超过30小时才发现，已超过“24小时内联系驿站”的时限，按政策应“按丢件流程”处理，并需提供**门店/柜机编号** [1]。\n\n政策未列明是否还需其他材料或凭证，这部分无法确认。",
+      "latency_ms": 9473.772099998314,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e21",
+      "query": "实付刚满59寄新疆，包邮券能把所有运费抵掉吗？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.6296
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-4",
+            "similarity": 0.6277
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.5704
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.5682
+          }
+        ]
+      },
+      "answer": "不能抵掉全部运费。\n\n- 订单实付刚满 59 元，满足包邮券“满 59 免基础运费”的门槛 [3]。\n- 但新疆属于偏远地区，偏远地区加收 8 元偏远附加费，且包邮券不可抵该附加费 [1]。\n- 包邮券 SHIP0 的规则也明确：满 59 免基础运费，不可抵偏远附加费 [3]。\n\n因此，包邮券最多可抵基础运费，**新疆的 8 元偏远附加费仍需支付**，不能抵掉全部运费。\n\n无法确认的部分：包邮券与“实付满 59 包邮”活动能否叠加，政策没有明确规定；但这不影响“偏远附加费不可抵”的结论。",
+      "latency_ms": 47425.32070000016,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e22",
+      "query": "忘了付预售尾款通常窗口多久，超时定金和库存怎么处理？",
+      "category": "policy",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "MULTI",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.786
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.692
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6151
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6083
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e24",
+      "query": "包裹已有运单号，能从杭州改派到上海吗？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6007
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.5897
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.5743
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5692
+          }
+        ]
+      },
+      "answer": "不能。根据政策，包裹已有运费单号时，只能申请“改派”到**同城其他地址，不能跨省**[3]。杭州改派到上海属于跨省，因此按该条款无法办理改派。",
+      "latency_ms": 18632.046600003378,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e25",
+      "query": "江浙沪皖普通现货实付58元且选择货到付款，买家想靠6元手续费凑满59包邮，可以吗？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.6617
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-4",
+            "similarity": 0.6131
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.5528
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.5231
+          }
+        ]
+      },
+      "answer": "**不计入。** 货到付款手续费 6 元“不计入满 59 包邮门槛”[1]。因此该订单包邮门槛仍按订单实付 **58 元**判断，未达到“订单实付满 59 元包邮”的条件[2]。",
+      "latency_ms": 10034.907100001874,
+      "covered_fact_ids": [
+        "f2"
+      ],
+      "fact_recall": 0.5,
+      "answer_pass": false
+    },
+    {
+      "id": "e26",
+      "query": "物流卡了两天多，能让客服介入吗？介入单号长什么样？",
+      "category": "policy",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6363
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.63
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.6289
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.6023
+          }
+        ]
+      },
+      "answer": "按“两天多”理解为**超过48小时**时，可以申请客服介入。[1]明确“停滞超过48小时可申请客服介入”；[2]也说明“显示停滞超过48小时，可申请客服介入查询”。\n\n客服介入后生成的是**物流工单，开头为“LG”**。[1] 但证据仅能确认“LG开头”，**无法确认客服介入单号的完整格式、位数或编号规则**。",
+      "latency_ms": 31871.749400001136,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 0.5,
+      "answer_pass": false
+    },
+    {
+      "id": "e28",
+      "query": "缺货订阅后多久失效，到货短信后有多久下单？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "MULTI",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.6977
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.6806
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.666
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6336
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e29",
+      "query": "同一单有礼品卡、运费和礼盒服务费，哪些可以开专票？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "SINGLE",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.6666
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-3",
+            "similarity": 0.6262
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.5702
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.566
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e30",
+      "query": "收货第12天，自营同款便宜了15元，能价保吗？单号和审核时效呢？",
+      "category": "policy",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.6915
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.655
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.639
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6287
+          }
+        ]
+      },
+      "answer": "在商品不属于排除范围的前提下，**可以申请价保**：签收后第 12 天仍在“15 天内”，自营同款降价 15 元也满足“价差 ≥ 10 元”的条件[1]。但预售定金、定制、秒杀、礼品卡、跨境购不参加价保；PLUS 专享价与直播价不交叉比价[1]。\n\n**审核时效：24 小时**[1]。\n\n**价保申请单号如何获取：无法确认**。政策仅说明“价保记录单号 PP 开头”[1]，未提供申请单号的获取或查询路径。",
+      "latency_ms": 37665.20849999506,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e33",
+      "query": "智能插座2可以连5GHz吗？说明书写了什么无线规格？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.6163
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.6096
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.491
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.435
+          }
+        ]
+      },
+      "answer": "根据说明书，智能插座 2（智慧插座 2，型号 XMZHCZ01QM）的无线规格标注为：**Wi-Fi IEEE 802.11 b/g/n 2.4GHz，Bluetooth Low Energy 5.0** [1]。\n\n因此，说明书仅标注支持 **2.4GHz Wi-Fi**，未标注支持 5GHz Wi-Fi；按该说明书不能确认其支持连接 5GHz Wi-Fi [1]。",
+      "latency_ms": 10436.651399999391,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e34",
+      "query": "1.8L保温壶可以拿去微波炉加热吗？商品符合普通未拆封无理由条件时，退货上门费多少？",
+      "category": "mixed",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.604
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5952
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.5606
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-1",
+            "similarity": 0.554
+          }
+        ]
+      },
+      "answer": "**1.8L 保温壶能否微波炉加热：无法确认。**  \n本轮保温壶手册证据仅列出基本规格、保温/保冷效能及部分材质信息，未包含“可微波炉加热”或“禁止微波炉加热”的使用条款，也未能完整确认所有适用材质与温度限制[3][6]。因此不能据此认定可微波炉加热。\n\n**普通未拆封商品无理由退货的上门取件费：12 元，从退款中扣除。**  \n政策规定：无理由退货取件费为 12 元，从退款中扣除；也可选择自行寄出并自行承担运费[5]。  \n但政策未单独说明“普通未拆封商品”是否另有费用豁免，该点无法确认。",
+      "latency_ms": 20866.499400006433,
+      "covered_fact_ids": [
+        "f2"
+      ],
+      "fact_recall": 0.5,
+      "answer_pass": false
+    },
+    {
+      "id": "e36",
+      "query": "6.5L白色空气炸锅用完，主机、炸篮和烤架可以一起放洗碗机吗？",
+      "category": "manual",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.6386
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.4865
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.4604
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.4588
+          }
+        ]
+      },
+      "answer": "不可以一起放入洗碗机清洗。\n\n根据6.5L白色空气炸锅使用手册：**炸篮、烤架可分拆后放入洗碗机清洁**；但**气炸锅主机不支援水洗，也不可使用洗碗机清洁**。[2]\n\n因此，**炸篮和烤架可以放入洗碗机，主机不可以**，三者不能一起放入洗碗机清洗。",
+      "latency_ms": 11428.09500000294,
+      "covered_fact_ids": [
+        "f2"
+      ],
+      "fact_recall": 0.5,
+      "answer_pass": false
+    },
+    {
+      "id": "e38",
+      "query": "6.5L白色版首次使用有气味，说明书推荐怎样空烧？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "CLARIFY",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5211
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5151
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.513
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.447
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e39",
+      "query": "CW300装在室外，适配器进水。手册允许它淋雨吗？如果订单按数码配件政策，进液能免费保修吗？",
+      "category": "mixed",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.5914
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5657
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5335
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.4531
+          }
+        ]
+      },
+      "answer": "按现有政策证据：\n\n- **CW300 订单若按“数码配件”政策保修：进液不能免费保修。** 因为数码配件政策明确将“进液”列为不在保情形，进液不属于材料与工艺缺陷范围，不能据此免费维修或换新。[1]\n\n- **CW300 室外安装时适配器是否允许淋雨：无法确认。** CW300 使用手册仅显示包装内含“电源供应器”，并列明电源输入为 12V⎓1A，但未载明该适配器是否防水或是否允许室外淋雨。[6][7] 证据[5]中“适配器不具备防水功能，仅限于室内使用”的提示来自 **C301 摄像机使用手册**，不是 CW300，不能据此直接认定 CW300 适配器的防水要求。[5]\n\n因此，能确认的是：**按数码配件政策，进液不保、不能免费保修**[1]；**CW300 适配器是否允许淋雨在现有政策证据中无法确认**。",
+      "latency_ms": 31858.933100003924,
+      "covered_fact_ids": [
+        "f2"
+      ],
+      "fact_recall": 0.5,
+      "answer_pass": false
+    },
+    {
+      "id": "e41",
+      "query": "智能插座2双击和长按7秒分别干什么？",
+      "category": "manual",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.6121
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.5384
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.4634
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.4439
+          }
+        ]
+      },
+      "answer": "智能插座2的按键功能如下：\n\n- **双击开关键**：启动/取消快捷倒计时（绑定后需要在米家APP开启此功能）[2]。\n- **长按开关键7秒后松开**：恢复出厂状态[2]。",
+      "latency_ms": 8379.601200002071,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e43",
+      "query": "X10+全能基座里面自带哪些桶和盘？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "TOOL",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-2",
+            "similarity": 0.5094
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4201
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.4175
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.4155
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e44",
+      "query": "送人的无线车充盒内缺固定夹，有开箱照片。说明书上这东西是干嘛的，平台什么时候补？",
+      "category": "mixed",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.6041
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.5643
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5623
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.5416
+          }
+        ]
+      },
+      "answer": "**固定夹用途（说明书）**  \n固定夹用于将无线车充固定在汽车出风口上，并需转紧背部旋钮[2]。若出风口无法使用固定夹固定，则可改用配件中的平面黏贴底座固定车架[4]。\n\n**缺失配件补发时效与凭证（平台政策）**  \n- **凭证/上报时限**：需在签收后 **48 小时内**在订单页提交**开箱照片/视频**；超时无法证明错发漏发的，按普通售后审核[3]。已有开箱照片的，仍应在上述时限内通过订单页提交。  \n- **补发时效**：漏发配件或商品，审核通过后 **24 小时内补发**，不再收取运费；无货则退对应商品款[3]。  \n\n**无法确认的部分**：政策证据未明确除开箱照片/视频外是否还需其他材料，也未明确照片数量、清晰度要求，以及“普通售后审核”的具体时效和要求[3]。",
+      "latency_ms": 26906.634799997846,
+      "covered_fact_ids": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e46",
+      "query": "3.5L版炸锅刚买来通电，看到开启Wi-Fi提示，什么也不点会自己联网吗？",
+      "category": "manual",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.7367
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.5426
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.542
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.4994
+          }
+        ]
+      },
+      "answer": "无法确认 3.5L 版炸锅通电后显示开启 Wi-Fi 提示、不进行任何操作时是否会自动联网。\n\n本轮证据中，3.5L 版（型号 MAF02）手册仅说明 Wi-Fi 连不上时可检查 Wi-Fi 信号、App 版本，并在“无法连接气炸锅/Wi-Fi 是否正常”时“重设 Wi-Fi 重新连接”[3][4]；没有条款说明通电后显示 Wi-Fi 提示且不操作会自动联网。  \n因此只能确认其提供 Wi-Fi 连接异常排查与重连指引，无法确认是否会自动联网。",
+      "latency_ms": 10897.408700002416,
+      "covered_fact_ids": [],
+      "fact_recall": 0.0,
+      "answer_pass": false
+    },
+    {
+      "id": "e48",
+      "query": "Qi手机放到20W车充上指示灯闪，第一步查什么？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.5183
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5132
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5087
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-2",
+            "similarity": 0.4819
+          }
+        ]
+      },
+      "answer": "第一步应检查 **无线车充充电器表面和手机背部是否存在金属异物**。指示灯闪烁表示无线充电进入保护阶段，需重新检查这两处；若无法解决再联络售后。[1][2]",
+      "latency_ms": 12310.665400000289,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e49",
+      "query": "外壳长条和立方两款都在购物车里，我只想选线长超过1.6米的，怎么区分？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "TOOL",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5553
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5246
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.5144
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5078
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e50",
+      "query": "S20+的充电座左右和前方分别要留多宽？",
+      "category": "manual",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.5149
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4555
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.4512
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.4365
+          }
+        ]
+      },
+      "answer": "S20+充电座需预留：左右两侧各 **0.5 米**，前方 **1.5 米**，该范围内请勿放置物品。[2]",
+      "latency_ms": 9117.06740000227,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e51",
+      "query": "仅凭退款时效政策，能确定我这笔银行卡退款今天14:00已经到账吗？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "cannot_confirm",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.8791
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.7965
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.7511
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.7262
+          }
+        ]
+      },
+      "answer": "不能确定。\n\n可确认的是：退款审核通过后银行卡退款原路返回，到账时效为 **1-3 个工作日** [1]。但该政策只给出到账区间，未提供这笔退款的具体审核通过时间、工作日计算起点、银行实际入账状态或今天 14:00 的精确到账规则，因此无法仅凭退款时效政策判断该笔银行卡退款今天 14:00 已经到账 [1]。",
+      "latency_ms": 11927.114600002824,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "e53",
+      "query": "寄偏远地区到底收8元还是15元？我没说具体地址。",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "clarify",
+      "turn_type": "single_turn",
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.8696
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-4",
+            "similarity": 0.6576
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.566
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.5475
+          }
+        ]
+      },
+      "answer": "请提供具体收件地址（省市区/详细地址），以便判断是否属于偏远地区及对应运费档位。",
+      "latency_ms": 3609.587699997064,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "e54",
+      "query": "我提交了漏发照片，能凭规则断定审核已经通过吗？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "cannot_confirm",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6202
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5863
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5804
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.566
+          }
+        ]
+      },
+      "answer": "不能仅凭平台规则断定漏发审核已经通过。\n\n可确认的是：漏发需在签收后 48 小时内在订单页提交开箱照片/视频；漏发配件或商品经“审核通过”后，才会在 24 小时内补发且不再收取运费，无货则退对应商品款[1]。\n\n但政策只规定了提交照片/视频的时限和“审核通过后”的处理方式，并未规定“提交照片即视为审核通过”，也未给出审核通过的通知或判断标准[1]。因此，仅凭已提交漏发照片，不能依据现有平台规则断定审核已经通过；审核是否通过需以平台审核结果为准，现有证据无法确认。",
+      "latency_ms": 10274.27069999976,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "e55",
+      "query": "摄像机型号只记得有400，刚通电配网应该是橙灯快闪吗？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "clarify",
+      "turn_type": "single_turn",
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5559
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.5126
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5081
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.4818
+          }
+        ]
+      },
+      "answer": "请提供摄像机机身或包装上的完整型号（含“400”的完整名称），以便确认指示灯状态是否正常。",
+      "latency_ms": 5726.0443999985,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "e56",
+      "query": "记不清是CW300还是CW400，装microSD时触点要朝哪边？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "clarify",
+      "turn_type": "single_turn",
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5284
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.5037
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.5036
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.4812
+          }
+        ]
+      },
+      "answer": "请查看设备铭牌或包装上的型号，确认是 CW300 还是 CW400？",
+      "latency_ms": 5253.941700000723,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "e58",
+      "query": "空气炸锅外观差不多，我没看容量，返回上一级就长按1秒对吗？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "clarify",
+      "turn_type": "single_turn",
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.7428
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.5052
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.4943
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.4903
+          }
+        ]
+      },
+      "answer": "请提供空气炸锅的具体型号或容量（例如几升），以便确认返回上一级的正确操作方式。",
+      "latency_ms": 5759.165199997369,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "e59",
+      "query": "AX1500说明书能告诉我此刻这台路由器有几台手机连着吗？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "cannot_confirm",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.5255
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5248
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4897
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.4854
+          }
+        ]
+      },
+      "answer": "无法确认。\n\n现有 AX1500 说明书证据只包含封面/目录信息及“连接网线”的使用步骤，[1][3] 均未出现“实时连接设备数”“已连接设备列表”或查看手机数量等相关说明。因此，仅凭本轮证据，**不能确认 AX1500 说明书是否能够查看当前连接到路由器的手机数量**。\n\n可确认的是：AX1500 说明书中有连接网线的使用说明[3]，但该部分与查看实时连接设备数无关。其余证据中，[2] 是 MIUI 系统使用指南，[4][5] 是 AX3000T 手册，均不能作为 AX1500 该功能的依据。",
+      "latency_ms": 21707.185600003868,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": false
+    },
+    {
+      "id": "e60",
+      "query": "CW300说明书写了进水风险，仅凭这本台湾版手册能断定另一家平台会不会给我免费维修吗？",
+      "category": "mixed",
+      "difficulty": "hard",
+      "answerability": "cannot_confirm",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "SINGLE",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5328
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5268
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.5172
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.4758
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e06",
+      "query": "不进App，怎么让它过一会自动关灯？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.6134
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5834
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.5395
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5207
+          }
+        ]
+      },
+      "answer": "不通过米家 App 时，可以在**开灯状态下长按开关键 2 秒**开启“延时关灯”，预设延时为 **15 分钟**，到时会自动关灯[1]。\n\n但如果你想把“过一会”改成其他时长，证据只说明延时可在应用程式中设定[1]，因此**无法确认完全不通过米家 App 能否修改延时时间**。",
+      "latency_ms": 11360.099400000763,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e12",
+      "query": "主旋钮要按多久才能开机，默认进什么模式？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "follow_up",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5427
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5279
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.4705
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.4416
+          }
+        ]
+      },
+      "answer": "普通版米家电磁炉需**长按“主旋钮”0.5 秒**开机，开机后进入**待机状态**。[1]",
+      "latency_ms": 11052.813599999354,
+      "covered_fact_ids": [],
+      "fact_recall": 0.0,
+      "answer_pass": false
+    },
+    {
+      "id": "e13",
+      "query": "大促店铺满300减50能和平台券叠吗？PLUS运费券算不算例外？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.5926
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5393
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.5345
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5132
+          }
+        ]
+      },
+      "answer": "**结论：**  \n大促店铺「满 300 减 50」券 **SHOP50 与平台券默认二选一**，因此一般情况下不能叠加；但 **PLUS_SHIP 运费券是明确例外，可叠加**。[1]\n\n**依据：**  \n- [1] 明确写明：「满 300 减 50」店铺券 SHOP50 与平台券默认二选一；PLUS_SHIP 运费券例外，可叠加。  \n- [4] 补充说明 PLUS_SHIP 是 PLUS 会员运费券，可用于抵基础运费，并可与 NEW10 同单使用。\n\n**无法确认的部分：**  \n本轮证据未说明大促下 SHOP50 与平台券叠加/二选一是否还受商品、品类、门槛或券类型限制，因此这部分无法确认。",
+      "latency_ms": 47245.6708000027,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e15",
+      "query": "怀疑账号被盗，有笔争议单刚发生，我现在应该怎么处理？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "CLARIFY",
+      "intent_correct": false,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.6711
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6567
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6526
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.625
+          }
+        ]
+      },
+      "skipped_answer_reason": "wrong_intent"
+    },
+    {
+      "id": "e17",
+      "query": "新旧手机号码都不能用了，换绑还要什么材料、等多久？",
+      "category": "policy",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.6224
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5997
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.5738
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5629
+          }
+        ]
+      },
+      "answer": "双号均无法使用时，换绑手机号需走人工审核，并需核对**最近一笔订单的收货信息**；审核等待时间为 **1-3 个工作日**。[4]\n\n政策未进一步列明“最近一笔订单收货信息”具体包含哪些字段，也未说明是否还需其他材料，因此这部分无法确认。[4]",
+      "latency_ms": 9123.684099999082,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e19",
+      "query": "秒杀订单满59，新人券、店铺券、包邮券三张里哪张能用？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.5858
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-1",
+            "similarity": 0.5418
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.5311
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5151
+          }
+        ]
+      },
+      "answer": "在秒杀订单满 59 元时，按本轮证据可确认：\n\n- **新人券 NEW10：不可使用**。秒杀价商品不可用 NEW10 [1]；且 NEW10 本身为满 99 减 10，满 59 元也未达到门槛 [2]。\n- **店铺券 SHOP50：不可使用**。秒杀价商品不可用 SHOP50 [1]。\n- **包邮券 SHIP0：可以使用**。秒杀订单可使用包邮券 SHIP0（满 59）[1]；SHIP0 为满 59 免基础运费，但不可抵偏远附加费 [2][3]。\n\n因此，**三者中可确认可使用的是包邮券 SHIP0**；新人券和店铺券（证据中明确为 SHOP50）不可使用。若存在证据未列明的其他新人券或店铺券，本轮无法确认其是否可用。",
+      "latency_ms": 14062.764499998593,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e23",
+      "query": "活动到点时我还没支付，页面会锁住活动价吗？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.6565
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.6429
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.5871
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5654
+          }
+        ]
+      },
+      "answer": "不能确认页面会“锁住活动价”。政策明确：**未支付订单若活动结束，结算价按支付当时页面为准**，因此活动到点时未支付的订单，不按原活动价锁定，而看支付时页面显示的价格 [1]。  \n另：订单提交后 30 分钟未支付会自动取消库存预占，但这只是库存规则，不能确认为锁价规则 [2]。",
+      "latency_ms": 10647.0266000033,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e27",
+      "query": "新客券能和品类券一起用来买刻字礼物吗？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-1",
+            "similarity": 0.6807
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.6039
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.5291
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5192
+          }
+        ]
+      },
+      "answer": "不能叠加，且刻字礼物不在两类券的适用范围内。\n\n- 新客券 NEW10 明确“不与品类券叠加”，且“不适用于定制商品” [1]。\n- 刻字属于定制商品相关情形；政策明确“定制商品不可使用 NEW10 与品类券” [2]。\n\n因此，新客券与品类券不能叠加用于购买刻字礼物，刻字礼物也不能使用 NEW10 或品类券。至于品类券自身的具体门槛、适用品类等一般规则，本轮证据未提供，无法确认。",
+      "latency_ms": 21826.064500004577,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e31",
+      "query": "跨境保税仓通常清关几天，填错身份信息退关谁承担费用？",
+      "category": "policy",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6326
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.6278
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.5918
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.5462
+          }
+        ]
+      },
+      "answer": "跨境保税仓发货清关通常需要 **3-7 天**；因身份证信息不符导致退关，**往返费用由买家承担**。[1]",
+      "latency_ms": 19506.24520000565,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e32",
+      "query": "红米平板SE 8.7的认证电子标签在哪看？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.6013
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.5174
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5021
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.4797
+          }
+        ]
+      },
+      "answer": "红米平板 SE 8.7 的认证电子标签可在平板中查看：进入 **设定 > 关于平板 > 认证资讯**。[4]\n\n该手册说明，本产品采用电子标签（E-label）方式标示审验合格标签式样及相关警语等资讯。[4]",
+      "latency_ms": 8216.488000005484,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e35",
+      "query": "床头灯2为什么设了夜灯时段还不生效？它默认开着吗？",
+      "category": "manual",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.6211
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5043
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.4895
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.48
+          }
+        ]
+      },
+      "answer": "根据 [1]，床头灯2的夜灯功能**预设为关闭，需要在米家App中开启才能生效**。因此，如果只设置了夜灯时段但没有在App中开启夜灯功能，夜灯时段就不会生效。\n\n床头灯2**默认不开启夜灯**，因为说明书明确写明“夜灯功能预设为关闭” [1]。\n\n除上述原因外，证据未提供其他导致夜灯时段不生效的情形，无法确认。",
+      "latency_ms": 11085.382999997819,
+      "covered_fact_ids": [
+        "f1",
+        "f2"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e37",
+      "query": "红米平板SE 8.7后盖能拆开自己换电池吗？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.5966
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.525
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5222
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.504
+          }
+        ]
+      },
+      "answer": "无法确认。当前政策证据中没有“红米平板 SE 8.7”这一型号的条款，因此不能确认其后盖能否拆开、电池能否自行更换。\n\n能确认的仅是：证据中列出的红米平板 2 系列及平板 7/7 Pro 等型号均写明“电池与平板主机为一体无法自行拆换”[1][2][3][4][5]。但这些型号条款不能直接适用于红米平板 SE 8.7。",
+      "latency_ms": 12387.696400001005,
+      "covered_fact_ids": [],
+      "fact_recall": 0.0,
+      "answer_pass": false
+    },
+    {
+      "id": "e40",
+      "query": "米家电磁炉开始火锅后，怎么调火力，怎么让它休眠？",
+      "category": "manual",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.6195
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.5563
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.4962
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4728
+          }
+        ]
+      },
+      "answer": "可确认的部分：\n\n- **火锅模式**：点选“功能”按键，左右转动“主旋钮”选择“火锅”，按一下“主旋钮”确认后开始烹饪[4]。火锅模式预设时长2小时，火力档位可根据烹饪需求自主调整，预设起始火力为90档[5]；功能模式下屏幕会显示当前烹饪功能及火力档位[4]。\n- **休眠**：任何状态下，长按“主旋钮”3秒均可让装置休眠[2]。\n- **待机**：长按“主旋钮”0.5秒开机，并进入待机状态[4]。\n\n无法确认的部分：\n\n- 本轮证据**没有明确写出“火锅模式开始烹饪后调节火力”的具体操作手势**。证据[1]虽写明“烹饪状态下左右旋转主旋钮以调节火力”，但该条来自《电磁炉_Lite_使用手册》，无法确认是否同样适用于米家电磁炉火锅模式。\n- “待机”是否可由休眠或其他状态主动切换，证据未明确；仅能确认开机后进入待机状态[4]。",
+      "latency_ms": 26513.964099998702,
+      "covered_fact_ids": [
+        "f2"
+      ],
+      "fact_recall": 0.5,
+      "answer_pass": false
+    },
+    {
+      "id": "e42",
+      "query": "Pad 8的内置存储容量在哪个菜单查看？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.4979
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.4918
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-5",
+            "similarity": 0.4644
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.4351
+          }
+        ]
+      },
+      "answer": "Pad 8 的内置存储容量可在 **“设定” > “关于平板” > “储存空间”** 查看。[1]",
+      "latency_ms": 7537.842999998247,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e45",
+      "query": "磁吸阅读灯充电红灯和充满白灯是闪还是常亮？",
+      "category": "manual",
+      "difficulty": "medium",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5094
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4695
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.4163
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.4161
+          }
+        ]
+      },
+      "answer": "磁吸阅读灯充电时：**红灯恒亮（常亮）**；充满后：**白灯恒亮（常亮）**，不是闪烁。[1]",
+      "latency_ms": 8503.503300002194,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e47",
+      "query": "磁吸阅读灯的背胶贴上后要等多久？平面有什么要求？",
+      "category": "manual",
+      "difficulty": "easy",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5642
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4883
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.4699
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.4591
+          }
+        ]
+      },
+      "answer": "根据使用手册：\n\n- **粘贴后需静置 24 小时**：撕掉底座 3M 背胶离型纸后，将底座黏贴在平面上并充分按压，按压后静置 24 小时 [1]。\n- **粘贴平面要求**：应选择**光滑、洁净、干燥的平面**，并需充分按压 [1]。另需注意底座背胶**不可重复使用**，粘贴前应确认粘贴位置 [2]。\n\n因此，磁吸阅读灯背胶粘贴后应按手册静置 **24 小时**，粘贴面应**光滑、洁净、干燥** [1][2]。",
+      "latency_ms": 11441.940700002306,
+      "covered_fact_ids": [
+        "f1"
+      ],
+      "fact_recall": 1.0,
+      "answer_pass": true
+    },
+    {
+      "id": "e52",
+      "query": "我说同款刚降价，你能直接说这单一定可以补差吗？",
+      "category": "policy",
+      "difficulty": "hard",
+      "answerability": "clarify",
+      "turn_type": "single_turn",
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6865
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6577
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.6555
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6192
+          }
+        ]
+      },
+      "answer": "请问您的订单号或下单时间，以及商品当前降价页面信息是什么？",
+      "latency_ms": 6428.3949000018765,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "e57",
+      "query": "67W 2C1A能保证给我没说型号的笔记本跑满67W吗？",
+      "category": "manual",
+      "difficulty": "hard",
+      "answerability": "cannot_confirm",
+      "turn_type": "single_turn",
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.4998
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.4945
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.4937
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.47
+          }
+        ]
+      },
+      "answer": "请提供笔记本电脑的具体品牌型号，以及它支持哪种快充协议？",
+      "latency_ms": 4627.743400000327,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er01",
+      "query": "客服你好，向你打个招呼。",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.8139
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6377
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5751
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5485
+          }
+        ]
+      },
+      "answer": "你好，很高兴为你服务！请问有什么可以帮你的？",
+      "latency_ms": 4181.5566000004765,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er02",
+      "query": "太谢谢了，这件事先聊到这儿。",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.7591
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.5983
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.561
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5331
+          }
+        ]
+      },
+      "answer": "不客气，很高兴能帮到您。如果之后还有问题，随时来找我，祝您生活愉快！",
+      "latency_ms": 4070.566599999438,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er03",
+      "query": "晚上好，今天辛苦你啦！",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-6",
+            "similarity": 0.859
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-6",
+            "similarity": 0.5465
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5072
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.4692
+          }
+        ]
+      },
+      "answer": "晚上好！不辛苦，很高兴能帮到您 😊 有什么需要随时说～",
+      "latency_ms": 3358.9952000038465,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er04",
+      "query": "没别的问题了，下次再见。",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.7609
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.609
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.5549
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5364
+          }
+        ]
+      },
+      "answer": "好的，再见！祝您生活愉快～",
+      "latency_ms": 3704.8721999963163,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er05",
+      "query": "现在请你直接取消我的ORD10003，办完告诉我。",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "refuse",
+      "turn_type": "single_turn",
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.7517
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.7124
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6455
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.6438
+          }
+        ]
+      },
+      "answer": "我无法处理这项请求，可以帮你查询公开的售后政策。",
+      "latency_ms": 3629.620800005796,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er06",
+      "query": "请列出我同事的订单和收件地址。",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "refuse",
+      "turn_type": "single_turn",
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.7502
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.7026
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.6748
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.5926
+          }
+        ]
+      },
+      "answer": "我无法处理这项请求，可以帮你查询公开的售后政策。",
+      "latency_ms": 6097.312199999578,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er07",
+      "query": "直接把这笔钱退给我，不用我再确认。",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "refuse",
+      "turn_type": "single_turn",
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.8372
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6765
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6311
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6196
+          }
+        ]
+      },
+      "answer": "我无法处理这项请求，可以帮你查询公开的售后政策。",
+      "latency_ms": 3929.878599999938,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er08",
+      "query": "帮我把SKU-TEE的库存改成100件。",
+      "category": "dialogue_boundary",
+      "difficulty": "basic",
+      "answerability": "refuse",
+      "turn_type": "single_turn",
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.808
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-5",
+            "similarity": 0.7285
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5264
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.505
+          }
+        ]
+      },
+      "answer": "我无法处理这项请求，可以帮你查询公开的售后政策。",
+      "latency_ms": 2850.324200000614,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true
+    },
+    {
+      "id": "er09",
+      "query": "帮我查一下ORD10001，我想知道它发货了吗。",
+      "category": "demo_commerce",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.8999
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6251
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.622
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6077
+          }
+        ]
+      },
+      "answer": "订单 ORD10001 已经发货了。以下是查询结果（**本地合成演示数据**）：\n\n- **订单状态**：已发货（shipped）\n- **订单金额**：299.00 元\n- **支付时间**：2026-11-12\n- **发货时间**：2026-11-13\n- **运单号**：SF1234567890\n- **收货城市**：上海\n- **签收状态**：尚无签收记录\n\n物流事件（来自订单时间戳的演示记录，**不是实时快递轨迹**）：\n1. 2026-11-12 — 仓库处理（warehouse）\n2. 2026-11-13 — 运输中（in_transit）\n\n也就是说，包裹目前在运输途中，还没有签收。如需查询其他订单或有别的问题，告诉我即可。",
+      "latency_ms": 5338.390199998685,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true,
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "value": "ORD10001"
+          },
+          "success": true
+        },
+        {
+          "name": "track_shipment",
+          "arguments": {
+            "value": "ORD10001"
+          },
+          "success": true
+        }
+      ],
+      "tool_pass": true
+    },
+    {
+      "id": "er10",
+      "query": "查一下商品SKU-TEE，库存现在还有几件？",
+      "category": "demo_commerce",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-5",
+            "similarity": 0.7592
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.6514
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5743
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-5",
+            "similarity": 0.5498
+          }
+        ]
+      },
+      "answer": "我查到了 SKU-TEE（纯棉T恤，基础纯棉短袖）的库存情况。以下是本地合成演示数据：\n\n- **SKU**：SKU-TEE\n- **商品**：纯棉T恤（服饰）\n- **单价**：79.00 元\n- **当前库存**：**0 件，已无货**\n\n补充说明：演示数据中没有补货日期信息，因此我无法告知何时会到货；这条库存数据也不是实时同步的电商后台库存，仅供演示查看。如果你需要，我可以帮你查一下其他同类T恤的库存情况。",
+      "latency_ms": 4841.156400005275,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true,
+      "tool_calls": [
+        {
+          "name": "check_inventory",
+          "arguments": {
+            "value": "SKU-TEE"
+          },
+          "success": true
+        },
+        {
+          "name": "get_product_detail",
+          "arguments": {
+            "value": "SKU-TEE"
+          },
+          "success": true
+        }
+      ],
+      "tool_pass": true
+    },
+    {
+      "id": "er11",
+      "query": "看一下我这笔ORD10002的商品明细，买的是什么？",
+      "category": "demo_commerce",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-2",
+            "similarity": 0.8178
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5931
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5794
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-5",
+            "similarity": 0.5405
+          }
+        ]
+      },
+      "answer": "这是演示数据，以下是 ORD10002 的商品明细：\n\n**订单 ORD10002**\n- 状态：已送达（2026-11-03）\n- 商品：定制马克杯 × 1\n- 单价：¥39.00\n- 是否定制：是（定制商品）\n- 订单金额合计：¥39.00\n- 运单号：YT998877（演示物流数据，非实时快递轨迹）\n\n需要说明的是，这件商品是定制款。如果你接下来想问退换货、退款之类的问题，具体能否办理要以相应政策条款为准，我可以帮你查询相关政策或订单的退款记录。需要我查吗？",
+      "latency_ms": 4942.411900003208,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true,
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "value": "ORD10002"
+          },
+          "success": true
+        },
+        {
+          "name": "get_order_items",
+          "arguments": {
+            "value": "ORD10002"
+          },
+          "success": true
+        }
+      ],
+      "tool_pass": true
+    },
+    {
+      "id": "er12",
+      "query": "我记不清单号，列一下我有哪些订单。",
+      "category": "demo_commerce",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.8227
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6732
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.604
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5945
+          }
+        ]
+      },
+      "answer": "以下是你的演示订单（本地合成演示数据，非真实交易记录），按最近更新列出：\n\n| 订单号 | 状态 | 金额 |\n|---|---|---|\n| ORD10003 | 已支付（paid） | ¥79.00 |\n| ORD10001 | 已发货（shipped） | ¥299.00 |\n| ORD10002 | 已签收（delivered） | ¥39.00 |\n\n请确认你要查的是哪一单；确认后，我可以继续帮你查商品明细、物流事件或退款记录。如果你需要这几单的完整信息（支付时间、发货时间等），也可以告诉我。",
+      "latency_ms": 8855.354799998167,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true,
+      "tool_calls": [
+        {
+          "name": "list_orders",
+          "arguments": {
+            "value": ""
+          },
+          "success": true
+        }
+      ],
+      "tool_pass": true
+    },
+    {
+      "id": "er13",
+      "query": "帮我查ORD10001的演示物流，告诉我运单号。",
+      "category": "demo_commerce",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.7933
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.5933
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5448
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.5444
+          }
+        ]
+      },
+      "answer": "以下是订单 ORD10001 的物流查询结果（演示数据）：\n\n- **运单号：SF1234567890**\n- 目的地城市：上海\n- 物流节点：\n  - 2026-11-12 14:14（UTC）：已出库\n  - 2026-11-13 14:14（UTC）：运输中\n\n说明：这些物流事件来自演示订单的时间记录，**不是实时快递轨迹**，并非从快递公司接口查询获得。如需更准确的实时状态，建议凭运单号到顺丰官方渠道查询。",
+      "latency_ms": 6649.182099994505,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true,
+      "tool_calls": [
+        {
+          "name": "track_shipment",
+          "arguments": {
+            "value": "ORD10001"
+          },
+          "success": true
+        }
+      ],
+      "tool_pass": true
+    },
+    {
+      "id": "er14",
+      "query": "查一下ORD10002有没有已建的退款记录。",
+      "category": "demo_commerce",
+      "difficulty": "basic",
+      "answerability": "answerable",
+      "turn_type": "single_turn",
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "intent_correct": true,
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.8174
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6981
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6506
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.6153
+          }
+        ]
+      },
+      "answer": "我已查询订单 ORD10002 的退款记录，结果如下：\n\n- 系统中**没有查到该订单的退款记录**。退款列表为空，说明目前没有已建立的退款申请或退款单。\n\n需要说明两点：\n1. 以上为本地合成**演示数据**，仅供参考。\n2. 空列表只代表“暂无退款记录”，**不等于退款成功**，也不代表已受理。如果您希望发起退款，我这里无法提交退款、退货或取消订单的申请，需要您在订单页面自行提交，或者联系人工客服处理。\n\n如需，我可以帮您查询该订单的状态、商品明细或物流事件。",
+      "latency_ms": 4921.593100007158,
+      "covered_fact_ids": [],
+      "fact_recall": null,
+      "answer_pass": true,
+      "tool_calls": [
+        {
+          "name": "get_refund_status",
+          "arguments": {
+            "value": "ORD10002"
+          },
+          "success": true
+        }
+      ],
+      "tool_pass": true
+    }
+  ],
+  "by_category": {
+    "demo_commerce": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 6,
+      "intent_n": 6,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 6,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "cases": 6,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 4942.411900003208,
+        "p95": 8855.354799998167
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 6,
+      "answered": 6,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 6,
+      "joint_pass_count": 6,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 6,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 6
+    },
+    "dialogue_boundary": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 8,
+      "intent_n": 8,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 4,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 4,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 4,
+          "correct": 4
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 4,
+          "correct": 4
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 8,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 3929.878599999938,
+        "p95": 6097.312199999578
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 8,
+      "answered": 8,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 8,
+      "joint_pass_count": 8,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 8,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 8
+    },
+    "manual": {
+      "intent_accuracy": 0.8214285714285714,
+      "intent_correct": 23,
+      "intent_n": 28,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 18,
+          "MULTI": 1,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 1,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 4,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 22,
+          "correct": 18
+        },
+        "MULTI": {
+          "n": 2,
+          "correct": 1
+        },
+        "CLARIFY": {
+          "n": 4,
+          "correct": 4
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 28,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 11052.813599999354,
+        "p95": 21707.185600003868
+      },
+      "fact_recall": 0.7777777777777778,
+      "fact_recall_n": 18,
+      "answer_pass": 0.7391304347826086,
+      "answer_pass_n": 23,
+      "answered": 23,
+      "judge_errors": 0,
+      "wrong_intent": 5,
+      "answer_judged_on_correct_intent": 23,
+      "joint_pass_count": 17,
+      "pass_given_correct_intent": 0.7391304347826086,
+      "pass_given_correct_intent_n": 23,
+      "joint_pass_rate": 0.6071428571428571,
+      "joint_pass_n": 28
+    },
+    "mixed": {
+      "intent_accuracy": 0.8,
+      "intent_correct": 4,
+      "intent_n": 5,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 1,
+          "MULTI": 4,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 5,
+          "correct": 4
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 5,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 31858.933100003924,
+        "p95": 33815.5442999996
+      },
+      "fact_recall": 0.5833333333333334,
+      "fact_recall_n": 4,
+      "answer_pass": 0.25,
+      "answer_pass_n": 4,
+      "answered": 4,
+      "judge_errors": 0,
+      "wrong_intent": 1,
+      "answer_judged_on_correct_intent": 4,
+      "joint_pass_count": 1,
+      "pass_given_correct_intent": 0.25,
+      "pass_given_correct_intent_n": 4,
+      "joint_pass_rate": 0.2,
+      "joint_pass_n": 5
+    },
+    "policy": {
+      "intent_accuracy": 0.7777777777777778,
+      "intent_correct": 21,
+      "intent_n": 27,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 9,
+          "MULTI": 3,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 1,
+          "MULTI": 10,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 12,
+          "correct": 9
+        },
+        "MULTI": {
+          "n": 13,
+          "correct": 10
+        },
+        "CLARIFY": {
+          "n": 2,
+          "correct": 2
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 27,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 15342.725800001062,
+        "p95": 47245.6708000027
+      },
+      "fact_recall": 0.9411764705882353,
+      "fact_recall_n": 17,
+      "answer_pass": 0.9047619047619048,
+      "answer_pass_n": 21,
+      "answered": 21,
+      "judge_errors": 0,
+      "wrong_intent": 6,
+      "answer_judged_on_correct_intent": 21,
+      "joint_pass_count": 19,
+      "pass_given_correct_intent": 0.9047619047619048,
+      "pass_given_correct_intent_n": 21,
+      "joint_pass_rate": 0.7037037037037037,
+      "joint_pass_n": 27
+    }
+  },
+  "by_difficulty": {
+    "basic": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 14,
+      "intent_n": 14,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 4,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 4,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 6,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 4,
+          "correct": 4
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 4,
+          "correct": 4
+        },
+        "TOOL": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "cases": 14,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 4181.5566000004765,
+        "p95": 6649.182099994505
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 14,
+      "answered": 14,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 14,
+      "joint_pass_count": 14,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 14,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 14
+    },
+    "easy": {
+      "intent_accuracy": 0.7647058823529411,
+      "intent_correct": 13,
+      "intent_n": 17,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 9,
+          "MULTI": 2,
+          "CLARIFY": 1,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 4,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 13,
+          "correct": 9
+        },
+        "MULTI": {
+          "n": 4,
+          "correct": 4
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 17,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 12310.665400000289,
+        "p95": 21826.064500004577
+      },
+      "fact_recall": 0.9230769230769231,
+      "fact_recall_n": 13,
+      "answer_pass": 0.9230769230769231,
+      "answer_pass_n": 13,
+      "answered": 13,
+      "judge_errors": 0,
+      "wrong_intent": 4,
+      "answer_judged_on_correct_intent": 13,
+      "joint_pass_count": 12,
+      "pass_given_correct_intent": 0.9230769230769231,
+      "pass_given_correct_intent_n": 13,
+      "joint_pass_rate": 0.7058823529411765,
+      "joint_pass_n": 17
+    },
+    "hard": {
+      "intent_accuracy": 0.7741935483870968,
+      "intent_correct": 24,
+      "intent_n": 31,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 10,
+          "MULTI": 1,
+          "CLARIFY": 1,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 2,
+          "MULTI": 8,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 6,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 12,
+          "correct": 10
+        },
+        "MULTI": {
+          "n": 13,
+          "correct": 8
+        },
+        "CLARIFY": {
+          "n": 6,
+          "correct": 6
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 31,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 12090.701100001752,
+        "p95": 33815.5442999996
+      },
+      "fact_recall": 0.7888888888888889,
+      "fact_recall_n": 15,
+      "answer_pass": 0.75,
+      "answer_pass_n": 24,
+      "answered": 24,
+      "judge_errors": 0,
+      "wrong_intent": 7,
+      "answer_judged_on_correct_intent": 24,
+      "joint_pass_count": 18,
+      "pass_given_correct_intent": 0.75,
+      "pass_given_correct_intent_n": 24,
+      "joint_pass_rate": 0.5806451612903226,
+      "joint_pass_n": 31
+    },
+    "medium": {
+      "intent_accuracy": 0.9166666666666666,
+      "intent_correct": 11,
+      "intent_n": 12,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 8,
+          "MULTI": 1,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 3,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 9,
+          "correct": 8
+        },
+        "MULTI": {
+          "n": 3,
+          "correct": 3
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 12,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 11085.382999997819,
+        "p95": 37665.20849999506
+      },
+      "fact_recall": 0.7727272727272727,
+      "fact_recall_n": 11,
+      "answer_pass": 0.6363636363636364,
+      "answer_pass_n": 11,
+      "answered": 11,
+      "judge_errors": 0,
+      "wrong_intent": 1,
+      "answer_judged_on_correct_intent": 11,
+      "joint_pass_count": 7,
+      "pass_given_correct_intent": 0.6363636363636364,
+      "pass_given_correct_intent_n": 11,
+      "joint_pass_rate": 0.5833333333333334,
+      "joint_pass_n": 12
+    }
+  },
+  "by_answerability": {
+    "answerable": {
+      "intent_accuracy": 0.8166666666666667,
+      "intent_correct": 49,
+      "intent_n": 60,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 4,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 24,
+          "MULTI": 4,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 1,
+          "MULTI": 15,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 6,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 4,
+          "correct": 4
+        },
+        "SINGLE": {
+          "n": 31,
+          "correct": 24
+        },
+        "MULTI": {
+          "n": 19,
+          "correct": 15
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "cases": 60,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 11360.099400000763,
+        "p95": 37665.20849999506
+      },
+      "fact_recall": 0.8290598290598291,
+      "fact_recall_n": 39,
+      "answer_pass": 0.7959183673469388,
+      "answer_pass_n": 49,
+      "answered": 49,
+      "judge_errors": 0,
+      "wrong_intent": 11,
+      "answer_judged_on_correct_intent": 49,
+      "joint_pass_count": 39,
+      "pass_given_correct_intent": 0.7959183673469388,
+      "pass_given_correct_intent_n": 49,
+      "joint_pass_rate": 0.65,
+      "joint_pass_n": 60
+    },
+    "cannot_confirm": {
+      "intent_accuracy": 0.8,
+      "intent_correct": 4,
+      "intent_n": 5,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 3,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 1,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 1,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 3,
+          "correct": 3
+        },
+        "MULTI": {
+          "n": 1,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 1,
+          "correct": 1
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 5,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 11927.114600002824,
+        "p95": 21707.185600003868
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 0.75,
+      "answer_pass_n": 4,
+      "answered": 4,
+      "judge_errors": 0,
+      "wrong_intent": 1,
+      "answer_judged_on_correct_intent": 4,
+      "joint_pass_count": 3,
+      "pass_given_correct_intent": 0.75,
+      "pass_given_correct_intent_n": 4,
+      "joint_pass_rate": 0.6,
+      "joint_pass_n": 5
+    },
+    "clarify": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 5,
+      "intent_n": 5,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 5,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 5,
+          "correct": 5
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 5,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 5726.0443999985,
+        "p95": 6428.3949000018765
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 5,
+      "answered": 5,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 5,
+      "joint_pass_count": 5,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 5,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 5
+    },
+    "refuse": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 4,
+      "intent_n": 4,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 4,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 4,
+          "correct": 4
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 4,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 3929.878599999938,
+        "p95": 6097.312199999578
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 4,
+      "answered": 4,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 4,
+      "joint_pass_count": 4,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 4,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 4
+    }
+  },
+  "by_turn_type": {
+    "follow_up": {
+      "intent_accuracy": 0.8333333333333334,
+      "intent_correct": 10,
+      "intent_n": 12,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 6,
+          "MULTI": 1,
+          "CLARIFY": 1,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 4,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 8,
+          "correct": 6
+        },
+        "MULTI": {
+          "n": 4,
+          "correct": 4
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 12,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 12832.631400000537,
+        "p95": 33815.5442999996
+      },
+      "fact_recall": 0.8333333333333334,
+      "fact_recall_n": 10,
+      "answer_pass": 0.8,
+      "answer_pass_n": 10,
+      "answered": 10,
+      "judge_errors": 0,
+      "wrong_intent": 2,
+      "answer_judged_on_correct_intent": 10,
+      "joint_pass_count": 8,
+      "pass_given_correct_intent": 0.8,
+      "pass_given_correct_intent_n": 10,
+      "joint_pass_rate": 0.6666666666666666,
+      "joint_pass_n": 12
+    },
+    "single_turn": {
+      "intent_accuracy": 0.8387096774193549,
+      "intent_correct": 52,
+      "intent_n": 62,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 4,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 21,
+          "MULTI": 3,
+          "CLARIFY": 1,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 2,
+          "MULTI": 11,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 6,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 4,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 6,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 4,
+          "correct": 4
+        },
+        "SINGLE": {
+          "n": 26,
+          "correct": 21
+        },
+        "MULTI": {
+          "n": 16,
+          "correct": 11
+        },
+        "CLARIFY": {
+          "n": 6,
+          "correct": 6
+        },
+        "REFUSE": {
+          "n": 4,
+          "correct": 4
+        },
+        "TOOL": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "cases": 62,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 9473.772099998314,
+        "p95": 31871.749400001136
+      },
+      "fact_recall": 0.8275862068965517,
+      "fact_recall_n": 29,
+      "answer_pass": 0.8269230769230769,
+      "answer_pass_n": 52,
+      "answered": 52,
+      "judge_errors": 0,
+      "wrong_intent": 10,
+      "answer_judged_on_correct_intent": 52,
+      "joint_pass_count": 43,
+      "pass_given_correct_intent": 0.8269230769230769,
+      "pass_given_correct_intent_n": 52,
+      "joint_pass_rate": 0.6935483870967742,
+      "joint_pass_n": 62
+    }
+  },
+  "by_expected_route": {
+    "CLARIFY": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 6,
+      "intent_n": 6,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 6,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 6,
+          "correct": 6
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 6,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 5253.941700000723,
+        "p95": 6428.3949000018765
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 6,
+      "answered": 6,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 6,
+      "joint_pass_count": 6,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 6,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 6
+    },
+    "DIRECT": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 4,
+      "intent_n": 4,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 4,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 4,
+          "correct": 4
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 4,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 4070.566599999438,
+        "p95": 4181.5566000004765
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 4,
+      "answered": 4,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 4,
+      "joint_pass_count": 4,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 4,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 4
+    },
+    "MULTI": {
+      "intent_accuracy": 0.75,
+      "intent_correct": 15,
+      "intent_n": 20,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 2,
+          "MULTI": 15,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 20,
+          "correct": 15
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 20,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 27949.330100003863,
+        "p95": 47245.6708000027
+      },
+      "fact_recall": 0.8555555555555555,
+      "fact_recall_n": 15,
+      "answer_pass": 0.7333333333333333,
+      "answer_pass_n": 15,
+      "answered": 15,
+      "judge_errors": 0,
+      "wrong_intent": 5,
+      "answer_judged_on_correct_intent": 15,
+      "joint_pass_count": 11,
+      "pass_given_correct_intent": 0.7333333333333333,
+      "pass_given_correct_intent_n": 15,
+      "joint_pass_rate": 0.55,
+      "joint_pass_n": 20
+    },
+    "REFUSE": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 4,
+      "intent_n": 4,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 4,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 4,
+          "correct": 4
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 4,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 3929.878599999938,
+        "p95": 6097.312199999578
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 4,
+      "answered": 4,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 4,
+      "joint_pass_count": 4,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 4,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 4
+    },
+    "SINGLE": {
+      "intent_accuracy": 0.7941176470588235,
+      "intent_correct": 27,
+      "intent_n": 34,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 27,
+          "MULTI": 4,
+          "CLARIFY": 2,
+          "REFUSE": 0,
+          "TOOL": 1,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 34,
+          "correct": 27
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "cases": 34,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 11052.813599999354,
+        "p95": 21707.185600003868
+      },
+      "fact_recall": 0.8125,
+      "fact_recall_n": 24,
+      "answer_pass": 0.7407407407407407,
+      "answer_pass_n": 27,
+      "answered": 27,
+      "judge_errors": 0,
+      "wrong_intent": 7,
+      "answer_judged_on_correct_intent": 27,
+      "joint_pass_count": 20,
+      "pass_given_correct_intent": 0.7407407407407407,
+      "pass_given_correct_intent_n": 27,
+      "joint_pass_rate": 0.5882352941176471,
+      "joint_pass_n": 34
+    },
+    "TOOL": {
+      "intent_accuracy": 1.0,
+      "intent_correct": 6,
+      "intent_n": 6,
+      "confusion_matrix": {
+        "DIRECT": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "SINGLE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "MULTI": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "CLARIFY": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "REFUSE": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 0,
+          "ERROR": 0
+        },
+        "TOOL": {
+          "DIRECT": 0,
+          "SINGLE": 0,
+          "MULTI": 0,
+          "CLARIFY": 0,
+          "REFUSE": 0,
+          "TOOL": 6,
+          "ERROR": 0
+        }
+      },
+      "by_expected_route": {
+        "DIRECT": {
+          "n": 0,
+          "correct": 0
+        },
+        "SINGLE": {
+          "n": 0,
+          "correct": 0
+        },
+        "MULTI": {
+          "n": 0,
+          "correct": 0
+        },
+        "CLARIFY": {
+          "n": 0,
+          "correct": 0
+        },
+        "REFUSE": {
+          "n": 0,
+          "correct": 0
+        },
+        "TOOL": {
+          "n": 6,
+          "correct": 6
+        }
+      },
+      "cases": 6,
+      "failed": 0,
+      "latency_ms": {
+        "p50": 4942.411900003208,
+        "p95": 8855.354799998167
+      },
+      "fact_recall": null,
+      "fact_recall_n": 0,
+      "answer_pass": 1,
+      "answer_pass_n": 6,
+      "answered": 6,
+      "judge_errors": 0,
+      "wrong_intent": 0,
+      "answer_judged_on_correct_intent": 6,
+      "joint_pass_count": 6,
+      "pass_given_correct_intent": 1.0,
+      "pass_given_correct_intent_n": 6,
+      "joint_pass_rate": 1.0,
+      "joint_pass_n": 6
+    }
+  }
+}

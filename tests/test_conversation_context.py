@@ -13,6 +13,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
 sys.path.insert(0, str(BACKEND))
+import intent_router
 from conversation_context import build_conversation_context, ContextUpdate, ConversationFacts
 
 
@@ -124,7 +125,7 @@ class ArchiveTests(unittest.TestCase):
         model = Mock()
         model.with_structured_output.return_value.invoke.return_value = self.chat.RequestRoute(strategy="TOOL")
         context, _ = build_conversation_context(history(7) + [HumanMessage(content="查它")], {}, ContextTests().model(order_id="ORD10001"))
-        with patch.object(self.chat, "model", model):
+        with patch.object(self.chat, "model", model), patch.object(intent_router, "semantic_examples", return_value=[]):
             self.chat.prepare_answer(context)
         payload = json.loads(model.with_structured_output.return_value.invoke.call_args.args[0][1].content)
         self.assertIn("ORD10001", payload[0]["text"])

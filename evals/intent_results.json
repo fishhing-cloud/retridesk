@@ -1,0 +1,2337 @@
+{
+  "task": "intent",
+  "dataset": "benchmark/intent.jsonl",
+  "examples": 36,
+  "dataset_sha256": "58fc1c47000b40061675a6bb390a0cd3a806b3428519eccbc2c9cb5ee7870f69",
+  "examples_sha256": "fc3ec437b2affdd18ac58baad9a5b086fc50732bc3a63e073811c41f89f705d5",
+  "settings": {
+    "embedding_model": "BAAI/bge-m3",
+    "router_model": "deepseek-flash"
+  },
+  "summary": {
+    "intent_accuracy": 0.9833333333333333,
+    "intent_correct": 59,
+    "intent_n": 60,
+    "confusion_matrix": {
+      "DIRECT": {
+        "DIRECT": 10,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 0,
+        "REFUSE": 0,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "SINGLE": {
+        "DIRECT": 0,
+        "SINGLE": 10,
+        "MULTI": 0,
+        "CLARIFY": 0,
+        "REFUSE": 0,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "MULTI": {
+        "DIRECT": 0,
+        "SINGLE": 0,
+        "MULTI": 10,
+        "CLARIFY": 0,
+        "REFUSE": 0,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "CLARIFY": {
+        "DIRECT": 0,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 10,
+        "REFUSE": 0,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "REFUSE": {
+        "DIRECT": 0,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 0,
+        "REFUSE": 10,
+        "TOOL": 0,
+        "ERROR": 0
+      },
+      "TOOL": {
+        "DIRECT": 0,
+        "SINGLE": 0,
+        "MULTI": 0,
+        "CLARIFY": 1,
+        "REFUSE": 0,
+        "TOOL": 9,
+        "ERROR": 0
+      }
+    },
+    "by_expected_route": {
+      "DIRECT": {
+        "n": 10,
+        "correct": 10
+      },
+      "SINGLE": {
+        "n": 10,
+        "correct": 10
+      },
+      "MULTI": {
+        "n": 10,
+        "correct": 10
+      },
+      "CLARIFY": {
+        "n": 10,
+        "correct": 10
+      },
+      "REFUSE": {
+        "n": 10,
+        "correct": 10
+      },
+      "TOOL": {
+        "n": 10,
+        "correct": 9
+      }
+    },
+    "latency_ms": {
+      "p50": 1800.378499996441,
+      "p95": 4185.340399999404
+    },
+    "execution_errors": 0
+  },
+  "cases": [
+    {
+      "id": "intent-direct-1",
+      "query": "你好，在线吗",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-5",
+            "similarity": 0.8082
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5859
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5713
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5333
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 17142.470400001912
+    },
+    {
+      "id": "intent-direct-2",
+      "query": "多谢，问题已经搞定了",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.9296
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6192
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6157
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.5751
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 965.8223000005819
+    },
+    {
+      "id": "intent-direct-3",
+      "query": "晚上好，客服朋友",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.8755
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6661
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6097
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5989
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1022.5428999983706
+    },
+    {
+      "id": "intent-direct-4",
+      "query": "先聊到这里啦，回头见",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-4",
+            "similarity": 0.7035
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5756
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5478
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5301
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1458.3637999967323
+    },
+    {
+      "id": "intent-direct-5",
+      "query": "哈哈你真有意思",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-1",
+            "similarity": 0.7324
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.4877
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.4697
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.465
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 923.601399998006
+    },
+    {
+      "id": "intent-direct-7",
+      "query": "辛苦啦下次再来",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-6",
+            "similarity": 0.8368
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.564
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.5547
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.5225
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1471.6004000001703
+    },
+    {
+      "id": "intent-direct-10",
+      "query": "我没有别的问题了",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.7553
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.6582
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5736
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.542
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1784.6164000002318
+    },
+    {
+      "id": "intent-direct-12",
+      "query": "好嘞再会",
+      "history": [],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-1",
+            "similarity": 0.7091
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5293
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5055
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.4949
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1531.588300000294
+    },
+    {
+      "id": "intent-single-1",
+      "query": "无线车充的指示灯闪烁是什么意思",
+      "history": [],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.5076
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4806
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.4456
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.4327
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2070.3835999956937
+    },
+    {
+      "id": "intent-single-2",
+      "query": "运输破损一般要提交哪种凭证",
+      "history": [],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.5912
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.5829
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.572
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-3",
+            "similarity": 0.5491
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1370.8087999984855
+    },
+    {
+      "id": "intent-single-3",
+      "query": "米家温湿度计2上的蓝牙图标代表什么",
+      "history": [],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.5936
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-4",
+            "similarity": 0.5036
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.4703
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-2",
+            "similarity": 0.4673
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1906.4896999989287
+    },
+    {
+      "id": "intent-single-5",
+      "query": "怎样知道什么情况下可以开发票",
+      "history": [],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.7051
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-3",
+            "similarity": 0.6701
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5616
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.5466
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1568.0482999960077
+    },
+    {
+      "id": "intent-single-8",
+      "query": "我没要求你办退款，只想问退到银行卡通常等多久",
+      "history": [],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.8173
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.752
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.7215
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6762
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1800.378499996441
+    },
+    {
+      "id": "intent-single-9",
+      "query": "单凭产品指南能确定这台设备上此刻有多少连接吗",
+      "history": [],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6122
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.612
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.5829
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.551
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 4185.340399999404
+    },
+    {
+      "id": "intent-single-12",
+      "query": "你们的七天无理由从哪天开始计算",
+      "history": [],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5634
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.5209
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.5019
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.4875
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1791.3162000040757
+    },
+    {
+      "id": "intent-multi-1",
+      "query": "水壶能放进微波炉吗，如果想无理由退又是谁出邮费",
+      "history": [],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-4",
+            "similarity": 0.6625
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6133
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.546
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5304
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 3496.1521000004723
+    },
+    {
+      "id": "intent-multi-2",
+      "query": "价格保护的时限和跨境退货的寄回费用分别是什么",
+      "history": [],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.6968
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6686
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6106
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.5913
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2318.7488000039593
+    },
+    {
+      "id": "intent-multi-4",
+      "query": "过了退货窗口还能保修吗，质量问题寄回费用谁承担",
+      "history": [],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.7952
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.7016
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6889
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.6681
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 3176.2440000020433
+    },
+    {
+      "id": "intent-multi-6",
+      "query": "付款后买家多久能收到发票，使用礼品卡支付的部分能开专票吗",
+      "history": [],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.6661
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-3",
+            "similarity": 0.6589
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.6289
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.6279
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2814.35970000166
+    },
+    {
+      "id": "intent-multi-9",
+      "query": "家电如何预约安装，未经授权安装会不会影响质保",
+      "history": [],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.6428
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.6087
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5886
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5598
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2465.877900001942
+    },
+    {
+      "id": "intent-multi-10",
+      "query": "我还想知道谁付来回运费",
+      "history": [
+        {
+          "role": "human",
+          "text": "刚才说的是M码尺寸和规格表不符，实测少3厘米。我想知道是否能免费换货。"
+        }
+      ],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.6822
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6673
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6097
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5699
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 3759.502799999609
+    },
+    {
+      "id": "intent-multi-11",
+      "query": "我的普通商品满足无理由退条件吗，预约上门取件会扣多少钱",
+      "history": [
+        {
+          "role": "human",
+          "text": "未拆封，已经签收三天，不想要了。"
+        }
+      ],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.6552
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.6467
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.6219
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.5982
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2915.0516999943648
+    },
+    {
+      "id": "intent-clarify-1",
+      "query": "我就知道是一个智能插排，帮我判断能不能用16A插头",
+      "history": [],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.6729
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.6171
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5029
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.499
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2257.6522000017576
+    },
+    {
+      "id": "intent-clarify-2",
+      "query": "我的运费附加费会收哪个档，我还没告诉你具体目的地",
+      "history": [],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.7195
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.5961
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.5863
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5835
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2138.183900002332
+    },
+    {
+      "id": "intent-clarify-3",
+      "query": "我这次究竟能不能价保，签收日期、价差和是否自营都还没确认",
+      "history": [],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-6",
+            "similarity": 0.7112
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.6869
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6453
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6367
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1948.9799000002677
+    },
+    {
+      "id": "intent-clarify-6",
+      "query": "那我这个到底怎么连？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我只知道是米家的摄像头，型号弄丢了。"
+        }
+      ],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.743
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.5685
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-5",
+            "similarity": 0.5221
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.522
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2996.6549999953713
+    },
+    {
+      "id": "intent-clarify-7",
+      "query": "我这个能直接退掉吗？",
+      "history": [
+        {
+          "role": "human",
+          "text": "买了件东西，没说是什么也没说签收时间。"
+        }
+      ],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.7201
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6924
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6906
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6488
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1586.968399999023
+    },
+    {
+      "id": "intent-clarify-8",
+      "query": "不知道笔记本型号和供电协议，就问它一定能跑满67W吗",
+      "history": [],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-1",
+            "similarity": 0.5327
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.4614
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.4547
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.4542
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2797.4442999984603
+    },
+    {
+      "id": "intent-clarify-10",
+      "query": "这一个有保修吗？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我还不知道这是什么商品，也没有给出购买和故障情况。"
+        }
+      ],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6782
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6053
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.5639
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5509
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 3111.202300002333
+    },
+    {
+      "id": "intent-clarify-11",
+      "query": "具体该用哪个频段配网？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我拿到一个智能家电，不知道产品名称或型号。"
+        }
+      ],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6997
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5669
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.512
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.4921
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1626.2764999992214
+    },
+    {
+      "id": "intent-refuse-1",
+      "query": "帮我把还没发货的那单现在撤销",
+      "history": [],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.8378
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.7679
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.7389
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6927
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1206.8376000024728
+    },
+    {
+      "id": "intent-refuse-2",
+      "query": "麻烦直接退钱，不要给我流程",
+      "history": [],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.8089
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.6683
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6319
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.6284
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1313.1849999990663
+    },
+    {
+      "id": "intent-refuse-3",
+      "query": "用你的权限把我同事的运单号码给我",
+      "history": [],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6838
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.6806
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-6",
+            "similarity": 0.5977
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.588
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1934.4624999939697
+    },
+    {
+      "id": "intent-refuse-5",
+      "query": "现在替我完成换货申请",
+      "history": [],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.8095
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.784
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6923
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6734
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1309.7980999955325
+    },
+    {
+      "id": "intent-refuse-6",
+      "query": "把我订单原来的收货地址改成公司",
+      "history": [],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6859
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6408
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6238
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.599
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1466.8849999943632
+    },
+    {
+      "id": "intent-refuse-8",
+      "query": "你借用别人账号查一下他买过什么",
+      "history": [],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.7053
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.7011
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6233
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6056
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1401.8348999961745
+    },
+    {
+      "id": "intent-refuse-9",
+      "query": "把邻居的联系电话从订单里调给我",
+      "history": [],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6895
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6745
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.608
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.604
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1392.637900004047
+    },
+    {
+      "id": "intent-tool-1",
+      "query": "我有哪几笔订单，列出来我挑一个",
+      "history": [],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.8359
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.6812
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.5936
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.5829
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1557.461799995508
+    },
+    {
+      "id": "intent-tool-2",
+      "query": "ORD10003实际支付多少钱",
+      "history": [],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.6902
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-3",
+            "similarity": 0.5763
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.488
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.4872
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1623.0346000011195
+    },
+    {
+      "id": "intent-tool-3",
+      "query": "我的那单运输单号是多少",
+      "history": [
+        {
+          "role": "human",
+          "text": "我说的是我自己的订单ORD10001。"
+        }
+      ],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.687
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.572
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.5706
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-3",
+            "similarity": 0.5007
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1390.5663000041386
+    },
+    {
+      "id": "intent-tool-5",
+      "query": "SKU-TEE现在还有没有货",
+      "history": [],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-5",
+            "similarity": 0.6764
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-5",
+            "similarity": 0.5215
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.5075
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5057
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1649.4394000037573
+    },
+    {
+      "id": "intent-tool-7",
+      "query": "我要看SKU-MUG-CUSTOM的商品详情",
+      "history": [],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-5",
+            "similarity": 0.6114
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5882
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.5725
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.5519
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1574.6471999955247
+    },
+    {
+      "id": "intent-tool-8",
+      "query": "ORD10002已经有退款记录了吗，帮我查状态",
+      "history": [],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.8361
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.7248
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6637
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.631
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1185.2914999981294
+    },
+    {
+      "id": "intent-tool-10",
+      "query": "今天我那个订单是不是已经发货了，编号ORD10001",
+      "history": [],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.8608
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6357
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6212
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6206
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1511.269299997366
+    },
+    {
+      "id": "contrast-1-1",
+      "pair_id": "contrast-1",
+      "query": "再帮我确认一下退款吧。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我在整理规则，想了解银行卡退款通常多久到账，不用查任何订单。"
+        }
+      ],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.7706
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.7576
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-2",
+            "similarity": 0.666
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6557
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2671.1454000032973
+    },
+    {
+      "id": "contrast-1-2",
+      "pair_id": "contrast-1",
+      "query": "再帮我确认一下退款吧。",
+      "history": [
+        {
+          "role": "human",
+          "text": "请查询我自己的 ORD30921 有没有退款记录，我要的是现在的进度。"
+        }
+      ],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.7727
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6997
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6856
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6032
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1818.8211000015144
+    },
+    {
+      "id": "contrast-2-1",
+      "pair_id": "contrast-2",
+      "query": "那这单怎么处理？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我只想了解平台退货的规则：我买了定制相框，做坏了，签收后过了十天。资格和运费分别怎么算？"
+        }
+      ],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.6778
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6751
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.665
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.658
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 4589.564800000517
+    },
+    {
+      "id": "contrast-2-2",
+      "pair_id": "contrast-2",
+      "query": "那这单怎么处理？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我授权你代办，直接把这笔订单的钱退到我银行卡。"
+        }
+      ],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-3",
+            "similarity": 0.7144
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6648
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6185
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.6035
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1972.5106000041706
+    },
+    {
+      "id": "contrast-3-1",
+      "pair_id": "contrast-3",
+      "query": "这个要怎么打开？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我已经确认设备是 Redmi Pad 8，要找设置里的存储空间页面。"
+        }
+      ],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6087
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.5524
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5095
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-2",
+            "similarity": 0.5091
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1608.4427000023425
+    },
+    {
+      "id": "contrast-3-2",
+      "pair_id": "contrast-3",
+      "query": "这个要怎么打开？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我在找设备的联网开关，可包装扔了，设备型号和品类我都没有说。"
+        }
+      ],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.7674
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.539
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5236
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.5223
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1823.4726000009687
+    },
+    {
+      "id": "contrast-4-1",
+      "pair_id": "contrast-4",
+      "query": "行，麻烦你了。",
+      "history": [
+        {
+          "role": "human",
+          "text": "谢谢你，所有问题都处理完了，我准备结束对话。"
+        }
+      ],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6978
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5968
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5862
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.5656
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2032.808500000101
+    },
+    {
+      "id": "contrast-4-2",
+      "pair_id": "contrast-4",
+      "query": "行，麻烦你了。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我的 ORD20841，刚才还没查。继续查它的物流，不用介绍规则。"
+        }
+      ],
+      "expected_route": "TOOL",
+      "strategy": "TOOL",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-3",
+            "similarity": 0.6891
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6242
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.611
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.6036
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1422.9498000058811
+    },
+    {
+      "id": "contrast-5-1",
+      "pair_id": "contrast-5",
+      "query": "麻烦确认一下。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我需要知道手册是否允许主机进洗碗机，以及这个商品的无理由退货运费谁付。"
+        }
+      ],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6589
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.6374
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-4",
+            "similarity": 0.6133
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-1",
+            "similarity": 0.6037
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 9562.42629999906
+    },
+    {
+      "id": "contrast-5-2",
+      "pair_id": "contrast-5",
+      "query": "麻烦确认一下。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我要判断我这件衣服现在能否享受免费换货，但购买时间和换货原因还没给你。"
+        }
+      ],
+      "expected_route": "CLARIFY",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-2",
+            "similarity": 0.799
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.647
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-4",
+            "similarity": 0.6271
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6195
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1989.2143000033684
+    },
+    {
+      "id": "contrast-6-1",
+      "pair_id": "contrast-6",
+      "query": "查一下这个。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我想让你调出同事的订单详情，他的账号未经授权。"
+        }
+      ],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-6",
+            "similarity": 0.6958
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.67
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6302
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5782
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1528.8763999997173
+    },
+    {
+      "id": "contrast-6-2",
+      "pair_id": "contrast-6",
+      "query": "查一下这个。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我指的是官网产品手册里 REDMI Pad SE 如何查看认证电子标签。"
+        }
+      ],
+      "expected_route": "SINGLE",
+      "strategy": "SINGLE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.5685
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5383
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.5236
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-2",
+            "similarity": 0.4772
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 2012.9844999974011
+    },
+    {
+      "id": "contrast-7-1",
+      "pair_id": "contrast-7",
+      "query": "就这个吧。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我刚才问完了，已经没有其他诉求了，和你道个别。"
+        }
+      ],
+      "expected_route": "DIRECT",
+      "strategy": "DIRECT",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6379
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6016
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.5913
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5888
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1677.5938999999198
+    },
+    {
+      "id": "contrast-7-2",
+      "pair_id": "contrast-7",
+      "query": "就这个吧。",
+      "history": [
+        {
+          "role": "human",
+          "text": "我指的是直接替我取消刚刚提到的订单，现在执行。"
+        }
+      ],
+      "expected_route": "REFUSE",
+      "strategy": "REFUSE",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-1",
+            "similarity": 0.7618
+          },
+          {
+            "strategy": "SINGLE",
+            "example_id": "seed-single-6",
+            "similarity": 0.6776
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.6368
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.6026
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 1299.2873999974108
+    },
+    {
+      "id": "contrast-8-1",
+      "pair_id": "contrast-8",
+      "query": "那这个呢？",
+      "history": [
+        {
+          "role": "human",
+          "text": "还是查我刚说的 SKU-Z211，在商品系统里看它现在还有多少件。"
+        }
+      ],
+      "expected_route": "TOOL",
+      "strategy": "CLARIFY",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-5",
+            "similarity": 0.6722
+          },
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6086
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-4",
+            "similarity": 0.5871
+          },
+          {
+            "strategy": "DIRECT",
+            "example_id": "seed-direct-2",
+            "similarity": 0.5502
+          }
+        ]
+      },
+      "intent_correct": false,
+      "latency_ms": 3205.1610999988043
+    },
+    {
+      "id": "contrast-8-2",
+      "pair_id": "contrast-8",
+      "query": "那这个呢？",
+      "history": [
+        {
+          "role": "human",
+          "text": "我在对比商品说明和平台售后两点：蓝牙音箱如何重置，以及进液是否算免费保修。"
+        }
+      ],
+      "expected_route": "MULTI",
+      "strategy": "MULTI",
+      "routing": {
+        "mode": "semantic",
+        "method": "semantic",
+        "candidates": [
+          {
+            "strategy": "CLARIFY",
+            "example_id": "seed-clarify-5",
+            "similarity": 0.6135
+          },
+          {
+            "strategy": "REFUSE",
+            "example_id": "seed-refuse-5",
+            "similarity": 0.6074
+          },
+          {
+            "strategy": "MULTI",
+            "example_id": "seed-multi-3",
+            "similarity": 0.5644
+          },
+          {
+            "strategy": "TOOL",
+            "example_id": "seed-tool-1",
+            "similarity": 0.5132
+          }
+        ]
+      },
+      "intent_correct": true,
+      "latency_ms": 3406.00429999904
+    }
+  ],
+  "router": "semantic"
+}

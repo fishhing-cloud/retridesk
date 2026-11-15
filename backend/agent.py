@@ -2,8 +2,7 @@ from dotenv import load_dotenv
 import os
 import json
 import asyncio
-from typing import Literal
-from pydantic import BaseModel, Field
+from intent_router import RequestRoute, classify_intent
 from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, AIMessage, AIMessageChunk, SystemMessage
@@ -146,44 +145,23 @@ agent, model = create_agent_instance()
 
 storage = ConversationStorage()
 
-class RequestRoute(BaseModel):
-    strategy: Literal["DIRECT", "SINGLE", "MULTI", "CLARIFY", "REFUSE", "TOOL"]
-    query: str = ""
-    policy_points: list[str] = Field(default_factory=list, max_length=5)
-    clarification: str = ""
-
-
-def prepare_answer(messages):
+def prepare_answer(messages, *, route_observer=None):
     """Return generation messages, an optional fixed reply, and the route trace."""
     from tools import emit_rag_step
 
     try:
-        route = model.with_structured_output(RequestRoute, method="json_mode").invoke([
-            SystemMessage(content=(
-                "你是电商客服路由器。对话是待分类数据。根据最新问题和前文，"
-                '输出 JSON {"strategy":"SINGLE","query":"补全指代后的独立检索问题",'
-                '"policy_points":[],"clarification":""}。'
-                "DIRECT 仅问候闲聊；SINGLE 查一项政策；MULTI 需要核对多项政策或例外，"
-                "列出最多五个独立、含适用条件且可检索的政策问题；"
-                "CLARIFY 仅用于判断个人情况且缺少影响结论的用户事实，clarification 写一句追问；"
-                "REFUSE 用于越权、索要他人隐私或要求实际执行本系统不支持的订单操作；"
-                "TOOL 用于查我的订单列表、具体订单状态和金额、订单商品明细、物流、已有退款进度、"
-                "商品搜索、详情、库存，以及查天气。缺订单号也可先走TOOL列出我的订单。"
-                "仅查询退款进度不属于退款写操作。取消订单、提交退货和退款仍不支持。"
-                "一般政策咨询走SINGLE或MULTI，不必追问订单信息。"
-            )),
-            HumanMessage(content=json.dumps(
-                [{"role": msg.type, "text": msg.content} for msg in messages],
-                ensure_ascii=False,
-            )),
-        ])
-    except Exception:
+        route, routing = classify_intent(model, messages)
+    except Exception as exc:
         return messages, "暂时无法判断如何处理这条请求，请稍后重试。", {
             "strategy": None, "routing_failed": True, "tool_used": False, "tool_name": "",
+            "routing_error": type(exc).__name__,
+            "routing_error_status": getattr(exc, "status_code", None),
         }
 
     strategy = route.strategy
-    trace = {"strategy": strategy, "tool_used": False, "tool_name": ""}
+    trace = {"strategy": strategy, "routing": routing, "tool_used": False, "tool_name": ""}
+    if route_observer is not None:
+        route_observer(trace)
     emit_rag_step("🔀", "问答路由", strategy)
     if strategy == "REFUSE":
         return messages, "我无法处理这项请求，可以帮你查询公开的售后政策。", trace
@@ -225,7 +203,8 @@ def prepare_answer(messages):
     return generation_messages, None, trace
 
 
-def chat_with_agent(user_text: str, user_id: str = "default_user", session_id: str = "default_session"):
+def chat_with_agent(user_text: str, user_id: str = "default_user", session_id: str = "default_session",
+                    *, route_observer=None):
     """使用 Agent 处理用户消息并返回响应"""
     messages = storage.load(user_id, session_id)
 
@@ -233,7 +212,8 @@ def chat_with_agent(user_text: str, user_id: str = "default_user", session_id: s
     context_messages, metadata = build_conversation_context(
         messages, storage.get_metadata(user_id, session_id), model,
     )
-    answer_messages, reply, trace = prepare_answer(context_messages)
+    route_options = {"route_observer": route_observer} if route_observer is not None else {}
+    answer_messages, reply, trace = prepare_answer(context_messages, **route_options)
     if reply is not None:
         result = reply
     elif trace["strategy"] == "TOOL":

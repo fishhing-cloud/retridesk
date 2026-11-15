@@ -24,7 +24,26 @@ class ToolCallTrace(BaseModel):
     error: Optional[str] = None
 
 
+class IntentCandidateTrace(BaseModel):
+    strategy: str
+    example_id: str
+    similarity: float
+
+
+class IntentRoutingTrace(BaseModel):
+    mode: str
+    method: str
+    candidates: List[IntentCandidateTrace] = Field(default_factory=list)
+    fallback_reason: Optional[str] = None
+    factors: Optional[dict] = None
+
+
 class RagTrace(BaseModel):
+    strategy: Optional[str] = None
+    routing: Optional[IntentRoutingTrace] = None
+    routing_failed: bool = False
+    routing_error: Optional[str] = None
+    routing_error_status: Optional[int] = None
     tool_used: bool
     tool_name: str
     tool_calls: List[ToolCallTrace] = Field(default_factory=list)
