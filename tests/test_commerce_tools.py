@@ -21,7 +21,7 @@ sys.path.insert(0, str(BACKEND))
 import intent_router
 from tools import build_commerce_tools, create_request_agent, checked_tool_answer
 from order_store import OrderStore
-from seed_orders import seed_demo_orders
+from seed_orders import seed_orders
 
 
 class ToolModel(FakeMessagesListChatModel):
@@ -38,7 +38,7 @@ def tool_model(name="get_order", arguments=None):
         AIMessage(content="", tool_calls=[{
             "name": name, "args": arguments or {"order_id": "ORD10001"}, "id": "call_1",
         }]),
-        AIMessage(content="演示订单 ORD10001 已发货，金额299元。"),
+        AIMessage(content="订单 ORD10001 已发货，金额299元。"),
     ])
 
 
@@ -48,7 +48,7 @@ class CommerceTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / "orders.sqlite3"
         self.store = OrderStore(self.path)
-        seed_demo_orders(self.path, "alice")
+        seed_orders(self.path, "alice")
         self.trace = {}
         self.tools = {t.name: t for t in build_commerce_tools("alice", self.trace, self.store)}
 
@@ -73,7 +73,7 @@ class CommerceTests(unittest.TestCase):
         self.assertFalse(delivered["live_carrier_tracking"])
 
     def test_identity_is_hidden_and_scoped(self):
-        seed_demo_orders(self.path, "bob")
+        seed_orders(self.path, "bob")
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE orders SET total_cents=1 WHERE user_id='bob' AND order_id='ORD10001'")
             db.execute("INSERT INTO orders SELECT user_id,'PRIVATE1',status,total_cents,created_at,paid_at,"
@@ -95,7 +95,7 @@ class CommerceTests(unittest.TestCase):
 
     def test_initialization_is_idempotent(self):
         before = self.store.query("get_order", "alice", "ORD10001")
-        seed_demo_orders(self.path, "alice")
+        seed_orders(self.path, "alice")
         self.assertEqual(before, self.store.query("get_order", "alice", "ORD10001"))
         self.assertEqual(len(self.store.query("list_orders", "alice")["orders"]), 3)
 
@@ -182,7 +182,7 @@ class ChatIntegrationTests(unittest.TestCase):
         self.env = patch.dict(os.environ, {"ORDER_DB_PATH": str(Path(self.temp.name) / "orders.sqlite3")})
         self.env.start()
         self.addCleanup(self.env.stop)
-        seed_demo_orders(Path(self.temp.name) / "orders.sqlite3", "alice")
+        seed_orders(Path(self.temp.name) / "orders.sqlite3", "alice")
         self.chat.storage = self.chat.ConversationStorage(str(Path(self.temp.name) / "history.json"))
 
     def route(self, messages):

@@ -3026,7 +3026,7 @@
     {
       "id": "er09",
       "query": "帮我查一下ORD10001，我想知道它发货了吗。",
-      "category": "demo_commerce",
+      "category": "commerce",
       "difficulty": "basic",
       "answerability": "answerable",
       "turn_type": "single_turn",
@@ -3085,7 +3085,7 @@
     {
       "id": "er10",
       "query": "查一下商品SKU-TEE，库存现在还有几件？",
-      "category": "demo_commerce",
+      "category": "commerce",
       "difficulty": "basic",
       "answerability": "answerable",
       "turn_type": "single_turn",
@@ -3144,7 +3144,7 @@
     {
       "id": "er11",
       "query": "看一下我这笔ORD10002的商品明细，买的是什么？",
-      "category": "demo_commerce",
+      "category": "commerce",
       "difficulty": "basic",
       "answerability": "answerable",
       "turn_type": "single_turn",
@@ -3203,7 +3203,7 @@
     {
       "id": "er12",
       "query": "我记不清单号，列一下我有哪些订单。",
-      "category": "demo_commerce",
+      "category": "commerce",
       "difficulty": "basic",
       "answerability": "answerable",
       "turn_type": "single_turn",
@@ -3255,7 +3255,7 @@
     {
       "id": "er13",
       "query": "帮我查ORD10001的演示物流，告诉我运单号。",
-      "category": "demo_commerce",
+      "category": "commerce",
       "difficulty": "basic",
       "answerability": "answerable",
       "turn_type": "single_turn",
@@ -3307,7 +3307,7 @@
     {
       "id": "er14",
       "query": "查一下ORD10002有没有已建的退款记录。",
-      "category": "demo_commerce",
+      "category": "commerce",
       "difficulty": "basic",
       "answerability": "answerable",
       "turn_type": "single_turn",
@@ -3358,7 +3358,7 @@
     }
   ],
   "by_category": {
-    "demo_commerce": {
+    "commerce": {
       "intent_accuracy": 1.0,
       "intent_correct": 6,
       "intent_n": 6,

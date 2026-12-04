@@ -1,9 +1,14 @@
+from contextlib import aclosing
 import re
 import os
 import json
 from pathlib import Path
+from anyio import CancelScope
 from fastapi import APIRouter, HTTPException, UploadFile, File
 from fastapi.responses import StreamingResponse
+from starlette.types import Receive, Scope, Send
+import pymysql
+from operation_store import OperationStore
 
 from schemas import (
     ChatRequest,
@@ -17,6 +22,7 @@ from schemas import (
     DocumentInfo,
     DocumentUploadResponse,
     DocumentDeleteResponse,
+    OperationDecision,
 )
 from agent import chat_with_agent, chat_with_agent_stream, storage
 from document_loader import DocumentLoader
@@ -37,6 +43,45 @@ milvus_writer = MilvusWriter(embedding_service=embedding_service, milvus_manager
 router = APIRouter()
 
 
+def _request_user(user_id=None):
+    """Single-user demo identity is bound on the server; the model cannot choose it."""
+    configured_user = os.getenv("DEMO_USER_ID", "u_customer")
+    if user_id is not None and user_id != configured_user:
+        raise HTTPException(status_code=403, detail="当前演示服务不支持切换用户身份")
+    return configured_user
+
+
+@router.get("/operations")
+def list_operations(session_id: str):
+    if not 1 <= len(session_id) <= 96:
+        raise HTTPException(status_code=422, detail="无效的会话编号")
+    try:
+        return {"operations": OperationStore().list_operations(_request_user(), session_id)}
+    except pymysql.MySQLError:
+        raise HTTPException(status_code=503, detail="数据库暂不可用，请稍后重试")
+
+
+def _decide_operation(operation_id, request, confirm):
+    try:
+        return OperationStore().decide(_request_user(), request.session_id, operation_id, confirm)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    except pymysql.MySQLError:
+        raise HTTPException(status_code=503, detail="数据库暂不可用，请查询操作状态后重试")
+
+
+@router.post("/operations/{operation_id}/confirm")
+def confirm_operation(operation_id: str, request: OperationDecision):
+    return _decide_operation(operation_id, request, True)
+
+
+@router.post("/operations/{operation_id}/cancel")
+def cancel_operation(operation_id: str, request: OperationDecision):
+    return _decide_operation(operation_id, request, False)
+
+
 def _remove_bm25_stats_for_filename(filename: str) -> None:
     """删除 Milvus 中该文件对应 chunk 前，先从持久化 BM25 统计中扣减。"""
     rows = milvus_manager.query_all(
@@ -50,6 +95,7 @@ def _remove_bm25_stats_for_filename(filename: str) -> None:
 @router.get("/sessions/{user_id}/{session_id}", response_model=SessionMessagesResponse)
 async def get_session_messages(user_id: str, session_id: str):
     """获取指定会话的所有消息"""
+    _request_user(user_id)
     try:
         data = storage._load()
         if user_id not in data or session_id not in data[user_id]:
@@ -73,6 +119,7 @@ async def get_session_messages(user_id: str, session_id: str):
 @router.get("/sessions/{user_id}", response_model=SessionListResponse)
 async def list_sessions(user_id: str):
     """获取用户的所有会话列表"""
+    _request_user(user_id)
     try:
         data = storage._load()
         if user_id not in data:
@@ -96,6 +143,7 @@ async def list_sessions(user_id: str):
 @router.delete("/sessions/{user_id}/{session_id}", response_model=SessionDeleteResponse)
 async def delete_session(user_id: str, session_id: str):
     """删除指定会话"""
+    _request_user(user_id)
     try:
         deleted = storage.delete_session(user_id, session_id)
         if not deleted:
@@ -108,9 +156,10 @@ async def delete_session(user_id: str, session_id: str):
 
 
 @router.post("/chat", response_model=ChatResponse)
-async def chat_endpoint(request: ChatRequest):
+def chat_endpoint(request: ChatRequest):
+    user_id = _request_user(request.user_id)
     try:
-        resp = chat_with_agent(request.message, request.user_id, request.session_id)
+        resp = chat_with_agent(request.message, user_id, request.session_id or "default_session")
         if isinstance(resp, dict):
             return ChatResponse(**resp)
         return ChatResponse(response=resp)
@@ -133,24 +182,32 @@ async def chat_endpoint(request: ChatRequest):
         raise HTTPException(status_code=500, detail=message)
 
 
+class _ChatStreamingResponse(StreamingResponse):
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            # 发送数据时断连，生成器可能停在 yield，需要显式关闭。
+            with CancelScope(shield=True):
+                await self.body_iterator.aclose()
+
+
 @router.post("/chat/stream")
 async def chat_stream_endpoint(request: ChatRequest):
     """跟 Agent 对话 (流式)"""
+    user_id = _request_user(request.user_id)
     async def event_generator():
         try:
-            # chat_with_agent_stream 已经生成了 SSE 格式的字符串 (data: {...}\n\n)
-            async for chunk in chat_with_agent_stream(
-                request.message, 
-                request.user_id, 
-                request.session_id
-            ):
-                yield chunk
+            stream = chat_with_agent_stream(request.message, user_id, request.session_id or "default_session")
+            async with aclosing(stream):
+                async for chunk in stream:
+                    yield chunk
         except Exception as e:
             error_data = {"type": "error", "content": str(e)}
             # SSE 格式错误
             yield f"data: {json.dumps(error_data)}\n\n"
 
-    return StreamingResponse(
+    return _ChatStreamingResponse(
         event_generator(),
         media_type="text/event-stream",
         headers={

@@ -4,7 +4,7 @@ from typing import Optional, List
 
 class ChatRequest(BaseModel):
     message: str
-    user_id: Optional[str] = "default_user"
+    user_id: Optional[str] = "u_customer"
     session_id: Optional[str] = "default_session"
 
 
@@ -22,6 +22,7 @@ class ToolCallTrace(BaseModel):
     arguments: dict = Field(default_factory=dict)
     success: bool
     error: Optional[str] = None
+    output: Optional[dict] = None
 
 
 class IntentCandidateTrace(BaseModel):
@@ -47,6 +48,7 @@ class RagTrace(BaseModel):
     tool_used: bool
     tool_name: str
     tool_calls: List[ToolCallTrace] = Field(default_factory=list)
+    operations: List[dict] = Field(default_factory=list)
     query: Optional[str] = None
     expanded_query: Optional[str] = None
     step_back_question: Optional[str] = None
@@ -88,6 +90,10 @@ class RagTrace(BaseModel):
 class ChatResponse(BaseModel):
     response: str
     rag_trace: Optional[RagTrace] = None
+
+
+class OperationDecision(BaseModel):
+    session_id: str = Field(min_length=1, max_length=96)
 
 
 class MessageInfo(BaseModel):

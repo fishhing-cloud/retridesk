@@ -6,7 +6,7 @@ from intent_router import RequestRoute, classify_intent
 from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, AIMessage, AIMessageChunk, SystemMessage
-from tools import get_current_weather, set_rag_step_queue, create_request_agent, checked_tool_answer
+from tools import get_current_weather, bind_rag_step_sink, create_request_agent, checked_tool_answer
 from datetime import datetime
 from conversation_context import build_conversation_context
 
@@ -217,7 +217,7 @@ def chat_with_agent(user_text: str, user_id: str = "default_user", session_id: s
     if reply is not None:
         result = reply
     elif trace["strategy"] == "TOOL":
-        tool_agent = create_request_agent(model, user_id, trace)
+        tool_agent = create_request_agent(model, user_id, trace, session_id=session_id)
         result = tool_agent.invoke({"messages": answer_messages}, config={"recursion_limit": 12})
     else:
         result = model.invoke(answer_messages)
@@ -262,13 +262,21 @@ async def chat_with_agent_stream(user_text: str, user_id: str = "default_user", 
 
     # 统一输出队列：所有事件（content / rag_step）都汇入这里
     output_queue = asyncio.Queue()
+    loop = asyncio.get_running_loop()
+    stream_closed = False
 
-    class _RagStepProxy:
-        """代理对象：将 emit_rag_step 的原始 step dict 包装后放入统一输出队列。"""
-        def put_nowait(self, step):
+    def enqueue_rag_step(step: dict) -> None:
+        # asyncio.to_thread 里的同步调用可能在浏览器断开后才结束。
+        if not stream_closed:
             output_queue.put_nowait({"type": "rag_step", "step": step})
 
-    set_rag_step_queue(_RagStepProxy())
+    def send_rag_step(step: dict) -> None:
+        # 将入队操作交回拥有队列的事件循环。
+        try:
+            loop.call_soon_threadsafe(enqueue_rag_step, step)
+        except RuntimeError:
+            if not loop.is_closed():
+                raise
 
     messages.append(HumanMessage(content=user_text))
     metadata = storage.get_metadata(user_id, session_id)
@@ -283,14 +291,16 @@ async def chat_with_agent_stream(user_text: str, user_id: str = "default_user", 
             context_messages, metadata = await asyncio.to_thread(
                 build_conversation_context, messages, metadata, model,
             )
-            answer_messages, reply, trace = await asyncio.to_thread(prepare_answer, context_messages)
+            # to_thread 会把当前任务的 ContextVar 一起复制到工作线程。
+            with bind_rag_step_sink(send_rag_step):
+                answer_messages, reply, trace = await asyncio.to_thread(prepare_answer, context_messages)
             if reply is not None:
                 full_response = reply
                 await output_queue.put({"type": "content", "content": reply})
                 return
 
             if trace["strategy"] == "TOOL":
-                tool_agent = create_request_agent(model, user_id, trace)
+                tool_agent = create_request_agent(model, user_id, trace, session_id=session_id)
                 result = await tool_agent.ainvoke(
                     {"messages": answer_messages}, config={"recursion_limit": 12},
                 )
@@ -339,20 +349,11 @@ async def chat_with_agent_stream(user_text: str, user_id: str = "default_user", 
             if event is None:
                 break
             yield f"data: {json.dumps(event)}\n\n"
-    except GeneratorExit:
-        # 客户端断开连接（AbortController）时，FastAPI 会向此生成器抛出 GeneratorExit
-        # 我们必须在此处取消后台任务
-        agent_task.cancel()
-        try:
-            await agent_task
-        except asyncio.CancelledError:
-            pass  # 任务已成功取消
-        raise  # 重新抛出 GeneratorExit 以便 FastAPI 正确处理关闭
     finally:
-        # 正常结束或异常退出时清理
-        set_rag_step_queue(None)
+        stream_closed = True
         if not agent_task.done():
-             agent_task.cancel()
+            agent_task.cancel()
+        await asyncio.gather(agent_task, return_exceptions=True)
 
     # 获取 RAG trace
     rag_trace = trace

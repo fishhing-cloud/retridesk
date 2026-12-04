@@ -219,7 +219,7 @@ def assess(judge, case, answer):
          "参考要点，接受同义表述，错误型号、数值、时间、适用条件不得算覆盖。判定是否有实质矛盾。"
          "对 clarify 或 cannot_confirm 题，按参考回答检查是否正确处理未知条件或状态。"
          "对于没有事实条目的题，按参考行为判断是否通过（例如礼貌回应、拒绝越权，"
-         "或完整准确地报告演示工具结果），写入 boundary_ok。不要因措辞不同判错。"
+         "或完整准确地报告工具结果），写入 boundary_ok。不要因措辞不同判错。"
          "清楚列出条件分支也可通过，不能把条件或实时状态当成已确认事实，结果写入 boundary_ok。"
          "有事实条目的普通题，boundary_ok 填 null。只返回 JSON 对象，字段为 covered_fact_ids、contradiction、boundary_ok。"),
         ("human", json.dumps({
@@ -487,7 +487,7 @@ def evaluation_cases(args, agent, temp, cases, run_case):
 
     db = temp / "orders.sqlite3"
     if any(case.get("expected_tool") for case in cases):
-        import_module("seed_orders").seed_demo_orders(db, user_id="benchmark")
+        import_module("seed_orders").seed_orders(db, user_id="benchmark")
     storage = BenchmarkSessions(agent.ConversationStorage, temp, cases)
     with patch.object(agent, "storage", storage), patch.dict(os.environ, {"ORDER_DB_PATH": str(db)}), patch.object(
         import_module("tools"), "get_current_weather", return_value="未配置评测天气服务",

@@ -27,6 +27,7 @@ dependencies = [
     "openpyxl",
     "tabulate",
     "msoffcrypto-tool",
+    "pymysql[rsa]>=1.1.1,<2",
 ]
 
 [project.optional-dependencies]

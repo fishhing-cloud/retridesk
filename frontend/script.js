@@ -10,7 +10,7 @@ createApp({
             API_URL: '/chat',
             abortController: null,
             // 当前单用户版本直接使用已导入订单的用户。
-            userId: 'u_demo',
+            userId: 'u_customer',
             sessionId: 'session_' + Date.now(),
             sessions: [],
             showHistorySidebar: false,
@@ -40,7 +40,51 @@ createApp({
         },
         
         parseMarkdown(text) {
-            return marked.parse(text);
+            if (!window.DOMPurify) return this.escapeHtml(text);
+            return DOMPurify.sanitize(marked.parse(text));
+        },
+
+        operationStatus(status) {
+            return ({ pending_confirmation: '待确认', succeeded: '已执行', cancelled: '已取消',
+                expired: '已过期，请重新申请', invalidated: '状态已变化，请重新申请',
+                unpaid: '未付款', paid: '已付款', shipped: '已发货', delivered: '已签收' })[status] || status;
+        },
+
+        async refreshOperations(sessionId) {
+            const response = await fetch(`/operations?session_id=${encodeURIComponent(sessionId)}`);
+            if (!response.ok) throw new Error('无法读取操作状态，请稍后重试');
+            const data = await response.json();
+            const latest = new Map(data.operations.map(operation => [operation.operation_id, operation]));
+            for (const message of this.messages) {
+                if (message.sessionId !== sessionId) continue;
+                for (const operation of message.operations || []) {
+                    const fresh = latest.get(operation.operation_id);
+                    if (fresh) Object.assign(operation, fresh);
+                    if (operation.status !== 'pending_confirmation') operation.error = '';
+                }
+            }
+        },
+
+        async decideOperation(message, operation, confirm) {
+            if (operation.busy || operation.status !== 'pending_confirmation') return;
+            operation.busy = true;
+            operation.error = '';
+            try {
+                const response = await fetch(`/operations/${encodeURIComponent(operation.operation_id)}/${confirm ? 'confirm' : 'cancel'}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: message.sessionId })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.detail || '操作暂时失败');
+                Object.assign(operation, data);
+                await this.refreshOperations(message.sessionId);
+            } catch (error) {
+                operation.error = error.message;
+                // A network error may happen after commit; reload before another click.
+                try { await this.refreshOperations(message.sessionId); } catch (_) { /* Keep retry available. */ }
+            } finally {
+                operation.busy = false;
+            }
         },
         
         escapeHtml(text) {
@@ -123,9 +167,13 @@ createApp({
                 isUser: false, 
                 isThinking: true, 
                 ragTrace: null,
-                ragSteps: [] 
+                ragSteps: [],
+                operations: [],
+                sessionId: this.sessionId
             });
             const botMsgIdx = this.messages.length - 1;
+            const botMessage = this.messages[botMsgIdx];
+            const requestSessionId = this.sessionId;
 
             // 用于终止请求
             this.abortController = new AbortController();
@@ -137,7 +185,7 @@ createApp({
                     body: JSON.stringify({ 
                         message: text,
                         user_id: this.userId,
-                        session_id: this.sessionId
+                        session_id: requestSessionId
                     }),
                     signal: this.abortController.signal,
                 });
@@ -166,21 +214,25 @@ createApp({
                                 const data = JSON.parse(dataStr);
                                 if (data.type === 'content') {
                                     // 收到第一个 token 时关闭思考动画
-                                    if (this.messages[botMsgIdx].isThinking) {
-                                        this.messages[botMsgIdx].isThinking = false;
+                                    if (botMessage.isThinking) {
+                                        botMessage.isThinking = false;
                                     }
-                                    this.messages[botMsgIdx].text += data.content;
+                                    botMessage.text += data.content;
                                 } else if (data.type === 'trace') {
-                                    this.messages[botMsgIdx].ragTrace = data.rag_trace;
+                                    botMessage.ragTrace = data.rag_trace;
+                                    botMessage.operations = data.rag_trace.operations || [];
+                                    if (botMessage.operations.length) {
+                                        this.refreshOperations(requestSessionId).catch(() => {});
+                                    }
                                 } else if (data.type === 'rag_step') {
                                     // 实时 RAG 检索步骤 — 直接显示在思考气泡内
-                                    if (!this.messages[botMsgIdx].ragSteps) {
-                                        this.messages[botMsgIdx].ragSteps = [];
+                                    if (!botMessage.ragSteps) {
+                                        botMessage.ragSteps = [];
                                     }
-                                    this.messages[botMsgIdx].ragSteps.push(data.step);
+                                    botMessage.ragSteps.push(data.step);
                                 } else if (data.type === 'error') {
-                                    this.messages[botMsgIdx].isThinking = false;
-                                    this.messages[botMsgIdx].text += `\n[Error: ${data.content}]`;
+                                    botMessage.isThinking = false;
+                                    botMessage.text += `\n[Error: ${data.content}]`;
                                 }
                             } catch (e) {
                                 console.warn('SSE parse error:', e);
@@ -193,16 +245,16 @@ createApp({
             } catch (error) {
                 if (error.name === 'AbortError') {
                     // 用户主动终止
-                    this.messages[botMsgIdx].isThinking = false;
-                    if (!this.messages[botMsgIdx].text) {
-                        this.messages[botMsgIdx].text = '(已终止回答)';
+                    botMessage.isThinking = false;
+                    if (!botMessage.text) {
+                        botMessage.text = '(已终止回答)';
                     } else {
-                        this.messages[botMsgIdx].text += '\n\n_(回答已被终止)_';
+                        botMessage.text += '\n\n_(回答已被终止)_';
                     }
                 } else {
                     console.error('Error:', error);
-                    this.messages[botMsgIdx].isThinking = false;
-                    this.messages[botMsgIdx].text = `喵呜... 出了点问题：${error.message}`;
+                    botMessage.isThinking = false;
+                    botMessage.text = `喵呜... 出了点问题：${error.message}`;
                 }
             } finally {
                 this.isLoading = false;
@@ -275,8 +327,13 @@ createApp({
                 this.messages = data.messages.map(msg => ({
                     text: msg.content,
                     isUser: msg.type === 'human',
-                    ragTrace: msg.rag_trace || null
+                    ragTrace: msg.rag_trace || null,
+                    operations: msg.rag_trace?.operations || [],
+                    sessionId
                 }));
+                if (this.messages.some(message => message.operations.length)) {
+                    await this.refreshOperations(sessionId);
+                }
                 
                 this.$nextTick(() => {
                     this.scrollToBottom();

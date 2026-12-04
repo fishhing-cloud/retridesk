@@ -257,6 +257,25 @@ body {
     box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
+.operation-card {
+    margin-top: 12px;
+    padding: 16px;
+    border: 1px solid #e1b8c5;
+    border-radius: 14px;
+    background: #fffafb;
+}
+.operation-heading { display: flex; justify-content: space-between; gap: 20px; }
+.operation-heading span { font-size: 0.85rem; color: #765664; }
+.operation-card dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 14px 0; }
+.operation-card dt { color: #765664; }
+.operation-card dd { margin: 0; overflow-wrap: anywhere; }
+.operation-note { font-size: 0.85rem; color: #765664; margin: 8px 0; }
+.operation-actions { display: flex; gap: 10px; margin-top: 12px; }
+.operation-actions button { padding: 8px 16px; border-radius: 8px; border: 1px solid #d7a6b6; background: white; cursor: pointer; }
+.operation-actions button:first-child { background: #ffe0ea; }
+.operation-actions button:disabled { opacity: 0.55; cursor: wait; }
+.operation-error { color: #ac273d; }
+
 .message-meta {
     margin-top: 8px;
     padding: 8px 12px;

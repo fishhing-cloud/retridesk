@@ -204,6 +204,30 @@
                     </div>
                     <!-- 正常回复内容 -->
                     <div v-else class="message-content" v-html="msg.isUser ? escapeHtml(msg.text) : parseMarkdown(msg.text)"></div>
+                    <section v-for="operation in (msg.operations || [])" :key="operation.operation_id" class="operation-card">
+                        <div class="operation-heading">
+                            <strong>{{ operation.preview.title }}</strong>
+                            <span role="status">{{ operationStatus(operation.status) }}</span>
+                        </div>
+                        <dl>
+                            <template v-if="operation.preview.order_id"><dt>订单</dt><dd>{{ operation.preview.order_id }}</dd></template>
+                            <template v-if="operation.preview.product_name"><dt>商品</dt><dd>{{ operation.preview.product_name }}</dd></template>
+                            <template v-if="operation.preview.request_id"><dt>申请编号</dt><dd>{{ operation.preview.request_id }}</dd></template>
+                            <template v-if="operation.preview.quantity"><dt>数量</dt><dd>{{ operation.preview.quantity }}</dd></template>
+                            <template v-if="operation.preview.reason"><dt>原因</dt><dd>{{ operation.preview.reason }}</dd></template>
+                            <template v-if="operation.preview.requested_amount_cents > 0"><dt>申请退款金额</dt><dd>¥{{ (operation.preview.requested_amount_cents / 100).toFixed(2) }}</dd></template>
+                            <dt>当前状态</dt><dd>{{ operationStatus(operation.preview.current_status) }}</dd>
+                            <dt>执行后</dt><dd>{{ operation.preview.expected_status }}</dd>
+                        </dl>
+                        <p v-if="operation.preview.note" class="operation-note">{{ operation.preview.note }}</p>
+                        <p v-if="operation.status === 'pending_confirmation'" class="operation-note">请核对后确认，{{ new Date(operation.expires_at).toLocaleTimeString() }} 前有效。</p>
+                        <div v-if="operation.status === 'pending_confirmation'" class="operation-actions">
+                            <button type="button" :disabled="operation.busy" @click="decideOperation(msg, operation, true)">{{ operation.busy ? '处理中…' : '确认执行' }}</button>
+                            <button type="button" :disabled="operation.busy" @click="decideOperation(msg, operation, false)">取消</button>
+                        </div>
+                        <p v-if="operation.result" role="status">{{ operation.result.message }} <span v-if="operation.result.request_id">{{ operation.result.request_id }}</span></p>
+                        <p v-if="operation.error" class="operation-error" role="alert">{{ operation.error }}</p>
+                    </section>
                     <div v-if="!msg.isUser && msg.ragTrace" class="message-meta">
                         <details class="reasoning-details">
                             <summary>检索过程</summary>
@@ -370,6 +394,7 @@
         </main>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

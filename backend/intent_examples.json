@@ -196,7 +196,7 @@
     "id": "seed-tool-3",
     "strategy": "TOOL",
     "query": "看下ORD10001的快递到哪了",
-    "reason": "查演示物流"
+    "reason": "查物流"
   },
   {
     "id": "seed-tool-4",
@@ -208,7 +208,7 @@
     "id": "seed-tool-5",
     "strategy": "TOOL",
     "query": "帮我查一下SKU-HEADSET的库存",
-    "reason": "查演示商品库存"
+    "reason": "查商品库存"
   },
   {
     "id": "seed-tool-6",
