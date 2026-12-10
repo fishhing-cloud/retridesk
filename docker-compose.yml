@@ -2,7 +2,7 @@ services:
   mysql:
     image: mysql:8.0.46
     container_name: supermew-mysql
-    restart: unless-stopped
+    restart: "no"
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:?请在 .env 中配置 MYSQL_PASSWORD}
       MYSQL_ROOT_HOST: "%"
